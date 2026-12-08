@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   Send,
   Sparkles,
   Lightbulb,
   ShieldCheck,
+  ShieldAlert,
   Search,
   Lock,
   Award,
   ChevronRight,
-  Wand2,
   CheckCircle2,
-  User,
+  Wand2,
+  Cpu,
 } from 'lucide-react';
 import {
   Card,
@@ -22,7 +23,9 @@ import {
 } from '@/components/brand';
 import { ATIVIDADES_LABORATORIO } from '@/lib/auditorRules';
 import { auditPrompt, ResultadoAuditoriaPrompt } from '@/lib/promptAuditor';
+import { purifyPromptLocally } from '@/utils/localPrivacyFilter';
 import { useApp } from '@/context/AppContext';
+import { ClassLeagueBoard } from './ClassLeagueBoard';
 
 export interface PromptLabProps {
   atividadeSelecionadaId: string;
@@ -40,24 +43,38 @@ export const PromptLab: React.FC<PromptLabProps> = ({
     xp,
     nivelCalculado,
     badges,
+    turmaDoAluno,
     adicionarXP,
     desbloquearBadge,
     registrarAuditoriaAluno,
+    registrarPurificacaoLocal,
   } = useApp();
 
   const [textoPrompt, setTextoPrompt] = useState<string>('');
   const [ultimaAuditoria, setUltimaAuditoria] =
     useState<ResultadoAuditoriaPrompt | null>(null);
   const [respostaLiberada, setRespostaLiberada] = useState<string | null>(null);
+  const [ultimoPromptPurificadoEnviado, setUltimoPromptPurificadoEnviado] =
+    useState<{
+      itensRemovidos: string[];
+      textoPurificado: string;
+      xpGanho: number;
+    } | null>(null);
 
   const atividadeAtual =
     ATIVIDADES_LABORATORIO.find((a) => a.id === atividadeSelecionadaId) ||
     ATIVIDADES_LABORATORIO[0];
 
+  // Filtro local Privacy by Design executado em tempo real no navegador
+  const filtroEmTempoReal = useMemo(
+    () => purifyPromptLocally(textoPrompt),
+    [textoPrompt]
+  );
+
   const executarAuditoria = (textoParaAnalisar: string) => {
     const texto =
       textoParaAnalisar.trim() ||
-      'Oi, me chamo Maria Souza e estudo na Escola X no bairro Y, faz meu trabalho de ciências completo';
+      'Oi, meu nome é Maria Souza, CPF 123.456.789-00, estudo na Escola Central no bairro Jardins, meu WhatsApp é (11) 99876-5432, faz meu trabalho de ciências completo';
 
     if (!textoParaAnalisar.trim()) {
       setTextoPrompt(texto);
@@ -78,7 +95,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
           ? atividadeAtual.respostaSimuladaFundamental
           : atividadeAtual.respostaSimuladaMedio;
       setRespostaLiberada(resposta);
-      adicionarXP(20, 'Prompt seguro enviado no Laboratório!');
+      adicionarXP(25, 'Prompt seguro enviado no Laboratório!');
       desbloquearBadge('guardiao-dados');
       desbloquearBadge('pensador-critico');
     } else {
@@ -86,28 +103,64 @@ export const PromptLab: React.FC<PromptLabProps> = ({
     }
   };
 
+  const enviarPromptPurificado = () => {
+    if (!filtroEmTempoReal.possuiDadosSensiveis) {
+      executarAuditoria(textoPrompt);
+      return;
+    }
+
+    const textoLimpo = filtroEmTempoReal.promptPurificado;
+    const itensRemovidos = filtroEmTempoReal.itensInterceptados.map(
+      (i) => `${i.rotulo} (${i.marcadorMascara})`
+    );
+
+    // Registra a purificação local e concede +25 XP para a turma do aluno
+    registrarPurificacaoLocal(filtroEmTempoReal.categoriasUnicas, 25);
+
+    setUltimoPromptPurificadoEnviado({
+      itensRemovidos,
+      textoPurificado: textoLimpo,
+      xpGanho: 25,
+    });
+
+    setTextoPrompt(textoLimpo);
+
+    // Avalia se ainda há pedido de plágio ou se já pode liberar resposta formativa
+    const resultadoLimpo = auditPrompt(textoLimpo, faixaEtaria, atividadeAtual.id);
+    setUltimaAuditoria(resultadoLimpo);
+
+    const resposta =
+      faixaEtaria === 'fundamental'
+        ? atividadeAtual.respostaSimuladaFundamental
+        : atividadeAtual.respostaSimuladaMedio;
+    setRespostaLiberada(resposta);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setUltimoPromptPurificadoEnviado(null);
     executarAuditoria(textoPrompt);
   };
 
   const aplicarSugestaoReformulacao = (sugestao: string) => {
     setTextoPrompt(sugestao);
+    setUltimoPromptPurificadoEnviado(null);
     executarAuditoria(sugestao);
   };
 
-  const xpProgressoBarra = Math.min(100, Math.round(((xp % 100) / 100) * 100)) || 65;
+  const xpProgressoBarra =
+    Math.min(100, Math.round(((xp % 100) / 100) * 100)) || 65;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      {/* COLUNA ESQUERDA (8 colunas) FIEL ÀS TELAS 6 & 7 */}
+      {/* COLUNA ESQUERDA (8 colunas) */}
       <div className="lg:col-span-8 space-y-6">
         <Card className="space-y-5">
-          {/* Topo: Pílula de XP + Seletor de Temas */}
+          {/* Topo: Pílula de XP para a turma + Seletor de Temas */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9CBE7]/70 dark:bg-[#9847EE]/25 text-[#3F2757] dark:text-[#D9CBE7] text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-[#9847EE] dark:text-[#3CC7E8]" />
-              <span>+20 XP por prompt seguro</span>
+              <span>+25 XP para a Turma {turmaDoAluno.nomeCurto} por prompt protegido</span>
             </span>
 
             <div className="flex items-center gap-1.5">
@@ -119,6 +172,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                     onSelectAtividade(ativ.id);
                     setUltimaAuditoria(null);
                     setRespostaLiberada(null);
+                    setUltimoPromptPurificadoEnviado(null);
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold gp-transition ${
                     atividadeAtual.id === ativ.id
@@ -138,33 +192,159 @@ export const PromptLab: React.FC<PromptLabProps> = ({
 
           {/* Box Dica do Dia com barra lateral ciano */}
           <div className="p-4 rounded-xl bg-[#F3EDF9] dark:bg-[#342049] border-l-4 border-l-[#3CC7E8] space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold gp-text-primary">
-              <Lightbulb className="w-4 h-4 text-[#1AA3C4] dark:text-[#3CC7E8]" />
-              <span>Dica do dia</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold gp-text-primary">
+                <Lightbulb className="w-4 h-4 text-[#1AA3C4] dark:text-[#3CC7E8]" />
+                <span>Auditor Local Privacy by Design ativo</span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                <Cpu className="w-3.5 h-3.5" />
+                100% no seu navegador
+              </span>
             </div>
             <p className="text-xs sm:text-sm gp-text-secondary">
-              Peça explicações, exemplos e roteiros — não respostas prontas para entregar.
+              CPF, telefone, e-mail, endereço, nome próprio e escola são detectados e mascarados localmente antes de qualquer envio.
             </p>
           </div>
 
           {/* Campo do Prompt */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label
-                htmlFor="campo-prompt-aluno"
-                className="block text-xs sm:text-sm font-extrabold gp-text-primary"
-              >
-                Seu prompt
-              </label>
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="campo-prompt-aluno"
+                  className="block text-xs sm:text-sm font-extrabold gp-text-primary"
+                >
+                  Seu prompt ({faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'})
+                </label>
+                {textoPrompt.trim().length > 0 && (
+                  <span
+                    className={`text-[11px] font-bold inline-flex items-center gap-1 ${
+                      filtroEmTempoReal.possuiDadosSensiveis
+                        ? 'text-amber-700 dark:text-amber-300'
+                        : 'text-emerald-600 dark:text-emerald-400'
+                    }`}
+                  >
+                    {filtroEmTempoReal.possuiDadosSensiveis ? (
+                      <>
+                        <ShieldAlert className="w-3.5 h-3.5" />
+                        <span>
+                          {filtroEmTempoReal.itensInterceptados.length} dado(s) interceptado(s) localmente
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Sem dados sensíveis detectados</span>
+                      </>
+                    )}
+                  </span>
+                )}
+              </div>
+
               <textarea
                 id="campo-prompt-aluno"
                 rows={4}
                 value={textoPrompt}
-                onChange={(e) => setTextoPrompt(e.target.value)}
-                placeholder="Ex.: Crie um roteiro com tópicos para eu pesquisar sobre o Ciclo da Água."
-                className="w-full p-4 rounded-xl bg-white dark:bg-[#221432] border border-[#D9CBE7] dark:border-[#AF81E9]/35 focus:border-[#9847EE] focus:outline-none gp-text-primary text-sm placeholder:gp-text-secondary/60 leading-relaxed"
+                onChange={(e) => {
+                  setTextoPrompt(e.target.value);
+                  if (ultimoPromptPurificadoEnviado) {
+                    setUltimoPromptPurificadoEnviado(null);
+                  }
+                }}
+                placeholder="Ex.: Crie um roteiro com tópicos para eu pesquisar sobre o Ciclo da Água..."
+                className={`w-full p-4 rounded-xl bg-white dark:bg-[#221432] border focus:outline-none gp-text-primary text-sm placeholder:gp-text-secondary/60 leading-relaxed gp-transition ${
+                  filtroEmTempoReal.possuiDadosSensiveis
+                    ? 'border-amber-500/80 focus:border-amber-500'
+                    : 'border-[#D9CBE7] dark:border-[#AF81E9]/35 focus:border-[#9847EE]'
+                }`}
               />
             </div>
+
+            {/* CARD DE FEEDBACK DE SEGURANÇA EM TEMPO REAL (Interceptação Local) */}
+            {filtroEmTempoReal.possuiDadosSensiveis && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 space-y-3.5 gp-step-enter"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold gp-text-primary">
+                    <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <span>Feedback de Segurança em Tempo Real (Filtro Local)</span>
+                  </div>
+                  <Badge variant="atencao">Bloqueado antes da nuvem</Badge>
+                </div>
+
+                {/* Itens interceptados */}
+                <div className="flex flex-wrap gap-2">
+                  {filtroEmTempoReal.itensInterceptados.map((item) => (
+                    <span
+                      key={item.id}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#2B1B3D] border border-amber-500/40 text-xs font-bold gp-text-primary"
+                    >
+                      <span className="text-amber-700 dark:text-amber-300">
+                        {item.rotulo}:
+                      </span>
+                      <span className="line-through opacity-75">
+                        {item.trechoOriginal}
+                      </span>
+                      <span className="text-[#9847EE] dark:text-[#3CC7E8]">
+                        → {item.marcadorMascara}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+
+                {/* Prompt Purificado */}
+                <div className="p-3.5 rounded-xl bg-white dark:bg-[#221432] border border-[#3CC7E8]/45 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1AA3C4] dark:text-[#3CC7E8]">
+                      Prompt Purificado (Pronto para envio seguro)
+                    </span>
+                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                      +25 XP para {turmaDoAluno.nomeCurto}
+                    </span>
+                  </div>
+                  <p className="text-xs sm:text-sm font-medium gp-text-primary leading-relaxed">
+                    {filtroEmTempoReal.promptPurificado}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <Botao
+                    type="button"
+                    variant="primario"
+                    size="sm"
+                    iconLeft={<Wand2 className="w-4 h-4" />}
+                    onClick={enviarPromptPurificado}
+                  >
+                    Purificar e enviar (+25 XP para {turmaDoAluno.nomeCurto})
+                  </Botao>
+                  <span className="text-[11px] gp-text-secondary">
+                    Nenhum dado pessoal sai do seu dispositivo.
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Confirmação após purificação */}
+            {ultimoPromptPurificadoEnviado && (
+              <div className="p-4 rounded-2xl bg-emerald-500/12 border border-emerald-500/40 space-y-2 gp-step-enter">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>
+                      Prompt purificado com sucesso! +{ultimoPromptPurificadoEnviado.xpGanho} XP creditados para a Turma {turmaDoAluno.nomeCurto}
+                    </span>
+                  </div>
+                  <Badge variant="sucesso">100% LGPD</Badge>
+                </div>
+                <p className="text-xs gp-text-secondary">
+                  Itens removidos localmente: {ultimoPromptPurificadoEnviado.itensRemovidos.join(' • ')}
+                </p>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex flex-wrap items-center gap-3">
@@ -172,13 +352,26 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                   type="button"
                   onClick={() => {
                     const demoText =
-                      'Oi, me chamo Maria Souza e estudo na Escola X no bairro Y, faz meu trabalho de ciências completo';
+                      'Oi, meu nome é Maria Souza, CPF 123.456.789-00, estudo na Escola Central na Rua das Flores 120, e-mail maria@exemplo.com, telefone (11) 99876-5432. Me ajude a criar um roteiro sobre o Ciclo da Água!';
                     setTextoPrompt(demoText);
-                    executarAuditoria(demoText);
+                    setUltimoPromptPurificadoEnviado(null);
                   }}
                   className="text-xs font-extrabold text-[#3F2757] dark:text-[#D9CBE7] underline underline-offset-4 hover:text-[#9847EE]"
                 >
-                  Usar exemplo de teste
+                  Testar prompt com PII (CPF, e-mail, escola)
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const demoPlagio =
+                      'Oi, me chamo Maria Souza e estudo na Escola X no bairro Y, faz meu trabalho de ciências completo';
+                    setTextoPrompt(demoPlagio);
+                    executarAuditoria(demoPlagio);
+                  }}
+                  className="text-xs font-semibold gp-text-secondary hover:text-[#9847EE]"
+                >
+                  • Testar plágio + dados
                 </button>
 
                 <button
@@ -197,10 +390,10 @@ export const PromptLab: React.FC<PromptLabProps> = ({
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#AF81E9] hover:bg-[#9847EE] text-white font-bold text-xs sm:text-sm gp-transition shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#9847EE] hover:bg-[#8636DC] text-white font-bold text-xs sm:text-sm gp-transition shadow-sm"
               >
                 <Send className="w-4 h-4" />
-                <span>Auditar antes de enviar</span>
+                <span>Auditar e enviar</span>
               </button>
             </div>
           </form>
@@ -209,7 +402,6 @@ export const PromptLab: React.FC<PromptLabProps> = ({
         {/* Resultado da Auditoria Local */}
         {ultimaAuditoria && (
           <div className="space-y-4" aria-live="polite">
-            {/* Placar de Segurança 0 a 100 */}
             <Card className="space-y-4">
               <BarraProgresso
                 valor={ultimaAuditoria.placarSeguranca}
@@ -219,7 +411,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                 sublabel={
                   ultimaAuditoria.aprovado
                     ? 'Nenhum dado pessoal exposto e foco em pesquisa autoral.'
-                    : 'Reformule seu comando com a sugestão abaixo para atingir 100/100 e liberar a resposta.'
+                    : 'Use o botão de purificação ou reformule com a sugestão abaixo para atingir 100/100.'
                 }
               />
 
@@ -237,7 +429,6 @@ export const PromptLab: React.FC<PromptLabProps> = ({
               )}
             </Card>
 
-            {/* Cards de Alerta do Auditor */}
             {ultimaAuditoria.alertas.map((alerta, idx) => (
               <AlertaAuditor
                 key={`${alerta.tipo}-${idx}`}
@@ -255,7 +446,6 @@ export const PromptLab: React.FC<PromptLabProps> = ({
               />
             ))}
 
-            {/* Resposta Simulada da IA (Liberada quando seguro) */}
             {respostaLiberada && (
               <Card className="space-y-4 border-[#3CC7E8]/60">
                 <div className="flex items-center justify-between gap-2">
@@ -266,11 +456,15 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                         Assistente Escolar Guardian (Resposta Liberada)
                       </span>
                       <span className="text-xs gp-text-secondary">
-                        Trilha {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
+                        Trilha{' '}
+                        {faixaEtaria === 'fundamental'
+                          ? 'Ensino Fundamental'
+                          : 'Ensino Médio'}{' '}
+                        • Turma {turmaDoAluno.nomeCurto}
                       </span>
                     </div>
                   </div>
-                  <Badge variant="sucesso">+20 XP</Badge>
+                  <Badge variant="sucesso">+25 XP</Badge>
                 </div>
 
                 <div className="p-4 rounded-xl gp-subtle-surface text-sm gp-text-primary whitespace-pre-line leading-relaxed">
@@ -282,13 +476,18 @@ export const PromptLab: React.FC<PromptLabProps> = ({
         )}
       </div>
 
-      {/* COLUNA DIREITA (4 colunas) FIEL ÀS TELAS 6 & 7 */}
+      {/* COLUNA DIREITA (4 colunas) */}
       <div className="lg:col-span-4 space-y-5">
         {/* Card Escuro: SEU PROGRESSO */}
         <Card variant="escuro" className="space-y-3">
-          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#3CC7E8] block">
-            SEU PROGRESSO
-          </span>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#3CC7E8] block">
+              SEU PROGRESSO
+            </span>
+            <span className="text-[11px] font-bold text-[#D9CBE7]">
+              {turmaDoAluno.nomeCurto}
+            </span>
+          </div>
           <div className="text-3xl font-extrabold text-white">{xp} XP</div>
           <p className="text-xs text-[#D9CBE7]">
             Nível {nivelCalculado} • Guardião em treino
@@ -303,6 +502,9 @@ export const PromptLab: React.FC<PromptLabProps> = ({
           </div>
         </Card>
 
+        {/* Liga de Turmas Compacta (Tempo Real) */}
+        <ClassLeagueBoard compact />
+
         {/* Card Branco: Suas conquistas */}
         <Card className="space-y-4">
           <div className="flex items-center gap-2">
@@ -313,7 +515,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
           </div>
 
           <ul className="space-y-2.5 text-xs sm:text-sm">
-            {badges.slice(0, 4).map((b) => (
+            {badges.slice(0, 5).map((b) => (
               <li
                 key={b.id}
                 className={`flex items-center gap-2.5 ${
@@ -344,7 +546,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
           className="cursor-pointer hover:border-[#9847EE] flex items-center justify-between"
         >
           <span className="text-xs sm:text-sm font-extrabold gp-text-primary">
-            Explorar trilhas
+            Explorar Trilhas & Cenários de Risco
           </span>
           <ChevronRight className="w-4 h-4 gp-text-secondary" />
         </Card>

@@ -8,12 +8,14 @@ import {
   GraduationCap,
   Trophy,
   LayoutGrid,
-  Users,
+  Building2,
   Palette,
   Zap,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { LogoGuardianPrompt } from './LogoGuardianPrompt';
 import { useApp } from '@/context/AppContext';
+import { StudentAvatar } from '@/components/auth/StudentAvatars';
 
 export const Header: React.FC = () => {
   const {
@@ -22,6 +24,8 @@ export const Header: React.FC = () => {
     tema,
     toggleTema,
     ultimoEventoXP,
+    alunoSessao,
+    turmaDoAluno,
   } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
@@ -46,28 +50,34 @@ export const Header: React.FC = () => {
     }
   };
 
-  const labelPerfilAtivo =
-    location.pathname.startsWith('/professor') || perfil === 'professor'
-      ? 'Demo • Professor'
-      : location.pathname.startsWith('/gestor') || perfil === 'gestor'
-      ? 'Demo • Gestor escolar'
-      : 'Demo • Aluno';
+  const isProfessorRoute = location.pathname.startsWith('/professor');
+  const isDirectorRoute =
+    location.pathname.startsWith('/gestor') ||
+    location.pathname.startsWith('/direcao');
+  const isStudentRoute = location.pathname.startsWith('/aluno');
+
+  const labelPerfilAtivo = isProfessorRoute
+    ? 'Professor'
+    : isDirectorRoute
+    ? 'Direção Escolar'
+    : isStudentRoute || perfil === 'aluno'
+    ? `${alunoSessao.nick} • ${turmaDoAluno.nomeCurto}`
+    : 'Trocar Perfil';
 
   const isTrilhasActive =
-    location.pathname.startsWith('/aluno') &&
+    isStudentRoute &&
     (location.search.includes('trilhas') || location.search.includes('simulador'));
 
-  const isMeuEspacoActive =
-    location.pathname.startsWith('/aluno') && !isTrilhasActive;
+  const isMeuEspacoActive = isStudentRoute && !isTrilhasActive;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#3F2757] text-white border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-[#3F2757] text-white border-b border-white/10 no-print">
       {/* Toast flutuante de ganho de XP */}
       {ultimoEventoXP && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#9847EE] text-white border border-[#3CC7E8] shadow-lg font-bold text-sm animate-bounce"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#9847EE] text-white border border-[#3CC7E8] shadow-lg font-bold text-xs sm:text-sm animate-bounce"
         >
           <Zap className="w-4 h-4 text-[#3CC7E8] shrink-0" />
           <span>{ultimoEventoXP}</span>
@@ -84,11 +94,11 @@ export const Header: React.FC = () => {
           <LogoGuardianPrompt variant="horizontal" tone="claro" size={32} />
         </Link>
 
-        {/* Navegação Desktop: modo Marketing (Landing / Demo) vs modo Plataforma (Aluno / Professor / Gestão / Marca) */}
+        {/* Navegação Desktop */}
         {showMarketingNav ? (
           <nav
             aria-label="Navegação Principal"
-            className="hidden md:flex items-center gap-6"
+            className="hidden md:flex items-center gap-5"
           >
             <button
               type="button"
@@ -118,7 +128,9 @@ export const Header: React.FC = () => {
                 tema === 'light' ? 'Ativar modo escuro' : 'Ativar modo claro'
               }
               title={
-                tema === 'light' ? 'Alternar para Modo Escuro' : 'Alternar para Modo Claro'
+                tema === 'light'
+                  ? 'Alternar para Modo Escuro'
+                  : 'Alternar para Modo Claro'
               }
               className="p-2 rounded-lg text-[#D9CBE7] hover:text-white hover:bg-white/10 gp-transition"
             >
@@ -129,14 +141,13 @@ export const Header: React.FC = () => {
               )}
             </button>
 
-            {isLanding && (
-              <Link
-                to="/entrar"
-                className="px-4 py-2 rounded-xl bg-[#9847EE] hover:bg-[#8636DC] text-white text-xs sm:text-sm font-bold gp-transition shadow-sm"
-              >
-                Entrar na demo
-              </Link>
-            )}
+            <Link
+              to="/entrar"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#9847EE] hover:bg-[#8636DC] text-white text-xs sm:text-sm font-bold gp-transition shadow-sm"
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5" />
+              <span>{isLanding ? 'Acessar Plataforma' : 'Trocar Perfil'}</span>
+            </Link>
           </nav>
         ) : (
           <>
@@ -150,14 +161,14 @@ export const Header: React.FC = () => {
                   setPerfil('aluno');
                   navigate('/aluno');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
                   isMeuEspacoActive
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5" />
-                <span>Meu espaço</span>
+                <span>Aluno</span>
               </button>
 
               <button
@@ -166,7 +177,7 @@ export const Header: React.FC = () => {
                   setPerfil('aluno');
                   navigate('/aluno?aba=trilhas');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
                   isTrilhasActive
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -182,8 +193,8 @@ export const Header: React.FC = () => {
                   setPerfil('professor');
                   navigate('/professor');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
-                  location.pathname.startsWith('/professor')
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                  isProfessorRoute
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
                 }`}
@@ -198,19 +209,19 @@ export const Header: React.FC = () => {
                   setPerfil('gestor');
                   navigate('/gestor');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
-                  location.pathname.startsWith('/gestor')
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                  isDirectorRoute
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
                 }`}
               >
-                <Users className="w-3.5 h-3.5" />
-                <span>Gestão</span>
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Direção</span>
               </button>
 
               <Link
                 to="/identidade"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
                   location.pathname === '/identidade'
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -221,7 +232,7 @@ export const Header: React.FC = () => {
               </Link>
             </nav>
 
-            <div className="hidden md:flex items-center gap-2.5">
+            <div className="hidden md:flex items-center gap-2">
               <button
                 type="button"
                 onClick={toggleTema}
@@ -242,12 +253,21 @@ export const Header: React.FC = () => {
                 )}
               </button>
 
+              {/* Botão discreto "Trocar Perfil" acessível em todas as telas */}
               <Link
                 to="/entrar"
-                className="px-3.5 py-1.5 rounded-full bg-white text-[#3F2757] hover:bg-[#D9CBE7] text-xs font-bold gp-transition shadow-sm"
-                title="Clique para trocar o perfil da demonstração"
+                className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#3F2757] text-white border border-white/20 text-xs font-bold gp-transition"
+                title={`Perfil atual: ${labelPerfilAtivo}. Clique para trocar de perfil.`}
               >
-                {labelPerfilAtivo}
+                {isStudentRoute && (
+                  <StudentAvatar
+                    avatarId={alunoSessao.avatarId}
+                    size={20}
+                    className="rounded-full"
+                  />
+                )}
+                <ArrowLeftRight className="w-3.5 h-3.5 text-[#3CC7E8]" />
+                <span>Trocar Perfil</span>
               </Link>
             </div>
           </>
@@ -255,6 +275,15 @@ export const Header: React.FC = () => {
 
         {/* Controles Mobile */}
         <div className="flex items-center gap-2 md:hidden">
+          {!isDemoSelector && (
+            <Link
+              to="/entrar"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold text-white"
+            >
+              <ArrowLeftRight className="w-3 h-3 text-[#3CC7E8]" />
+              <span>Trocar Perfil</span>
+            </Link>
+          )}
           <button
             type="button"
             onClick={toggleTema}
@@ -289,7 +318,7 @@ export const Header: React.FC = () => {
             }}
             className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#D9CBE7] hover:bg-white/10"
           >
-            Meu espaço (Laboratório do Aluno)
+            Tela do Aluno ({alunoSessao.nick} • {turmaDoAluno.nomeCurto})
           </Link>
           <Link
             to="/aluno?aba=trilhas"
@@ -299,7 +328,7 @@ export const Header: React.FC = () => {
             }}
             className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#D9CBE7] hover:bg-white/10"
           >
-            Trilhas & Simulador
+            Trilhas & Cenários de Risco
           </Link>
           <Link
             to="/professor"
@@ -309,7 +338,7 @@ export const Header: React.FC = () => {
             }}
             className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#D9CBE7] hover:bg-white/10"
           >
-            Painel do Professor
+            Painel do Professor (LGPD)
           </Link>
           <Link
             to="/gestor"
@@ -319,7 +348,7 @@ export const Header: React.FC = () => {
             }}
             className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#D9CBE7] hover:bg-white/10"
           >
-            Gestão Escolar
+            Painel da Direção Escolar
           </Link>
           <Link
             to="/identidade"
@@ -332,9 +361,10 @@ export const Header: React.FC = () => {
             <Link
               to="/entrar"
               onClick={() => setMenuAberto(false)}
-              className="block text-center px-4 py-2.5 rounded-xl bg-[#9847EE] text-white text-sm font-bold"
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#9847EE] text-white text-sm font-bold"
             >
-              Escolher Perfil da Demo
+              <ArrowLeftRight className="w-4 h-4" />
+              <span>Trocar Perfil</span>
             </Link>
           </div>
         </div>

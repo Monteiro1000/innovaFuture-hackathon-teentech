@@ -23,6 +23,7 @@ import {
   Card,
   PadraoBlocos,
 } from '@/components/brand';
+import { ProfileAccessFlow } from '@/components/auth/ProfileAccessFlow';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -73,6 +74,14 @@ export const LandingPage: React.FC = () => {
             <PadraoBlocos variant="hero" className="w-72 sm:w-80 h-auto" />
           </div>
         </div>
+      </section>
+
+      {/* SEÇÃO INTERATIVA DE ACESSO POR PERFIL (PRÉ-LOGIN) */}
+      <section
+        id="acesso"
+        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <ProfileAccessFlow compact />
       </section>
 
       {/* SEÇÃO: O PROBLEMA */}

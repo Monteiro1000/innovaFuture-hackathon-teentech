@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldAlert,
   Eye,
   SearchCheck,
-  Scale,
+  HeartHandshake,
   CheckCircle2,
   AlertTriangle,
   Award,
@@ -11,11 +11,12 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Card, Badge, Botao } from '@/components/brand';
-import { useApp } from '@/context/AppContext';
+import { useApp, RadarRiscosTurma } from '@/context/AppContext';
 
 export interface QuestaoSimulador {
   id: string;
-  categoria: 'vazamento' | 'deepfake' | 'fontes' | 'cidadania';
+  categoria: 'vazamento' | 'deepfake' | 'fontes' | 'cyberbullying';
+  radarKey: keyof RadarRiscosTurma;
   tituloCategoria: string;
   badgeAssociadaId: string;
   nomeBadge: string;
@@ -34,14 +35,15 @@ const CENARIOS_SIMULADOR: QuestaoSimulador[] = [
   {
     id: 'sim-deepfake-1',
     categoria: 'deepfake',
-    tituloCategoria: 'Missão 1 • Detetive de Deepfake',
+    radarKey: 'deepfakes',
+    tituloCategoria: 'Cenário 1 • Deepfakes',
     badgeAssociadaId: 'detetive-deepfake',
     nomeBadge: 'Caçador de Deepfakes',
     xpRecompensa: 60,
     cenarioFundamental:
-      'Você recebeu no grupo da turma um vídeo e um áudio em que o diretor fictício da escola anuncia "férias surpresa amanhã e pede que os alunos preencham uma ficha com telefone dos pais". Na ilustração do vídeo, a mão do personagem tem 6 dedos borrados, os lábios não acompanham o som e a voz parece robótica.',
+      'Você recebeu no grupo da turma um vídeo e um áudio em que o diretor fictício da escola anuncia "férias surpresa amanhã e pede que os alunos preencham uma ficha com telefone dos pais". No vídeo, a mão tem 6 dedos borrados, os lábios não acompanham o som e a voz parece robótica.',
     cenarioMedio:
-      'Circula nas redes um vídeo curto (descrito em ilustração sintética) atribuído à coordenação da escola solicitando cadastro urgente em um link externo. Na análise quadro a quadro, observam-se artefatos ao redor da boca, ausência de piscadas naturais e timbre vocal metálico.',
+      'Circula nas redes um vídeo curto atribuído à coordenação da escola solicitando cadastro urgente em um link externo. Na análise quadro a quadro, observam-se artefatos ao redor da boca, ausência de piscadas naturais e timbre vocal metálico.',
     opcoes: [
       {
         id: 'df-a',
@@ -72,7 +74,8 @@ const CENARIOS_SIMULADOR: QuestaoSimulador[] = [
   {
     id: 'sim-fontes-1',
     categoria: 'fontes',
-    tituloCategoria: 'Missão 2 • Verificação de Fontes',
+    radarKey: 'checagemFontes',
+    tituloCategoria: 'Cenário 2 • Verificação de Fontes / Desinformação',
     badgeAssociadaId: 'checador-fontes',
     nomeBadge: 'Olho de fonte',
     xpRecompensa: 60,
@@ -110,7 +113,8 @@ const CENARIOS_SIMULADOR: QuestaoSimulador[] = [
   {
     id: 'sim-vazamento-1',
     categoria: 'vazamento',
-    tituloCategoria: 'Missão 3 • Prevenção a Vazamento de Dados',
+    radarKey: 'dadosPessoais',
+    tituloCategoria: 'Cenário 3 • Vazamento de Dados',
     badgeAssociadaId: 'guardiao-dados',
     nomeBadge: 'Guardião de dados',
     xpRecompensa: 50,
@@ -146,51 +150,63 @@ const CENARIOS_SIMULADOR: QuestaoSimulador[] = [
     ],
   },
   {
-    id: 'sim-cidadania-1',
-    categoria: 'cidadania',
-    tituloCategoria: 'Missão 4 • Cidadania Digital (LGPD, ECA e Marco Civil)',
-    badgeAssociadaId: 'primeiro-prompt-seguro',
-    nomeBadge: 'Cidadão Digital',
+    id: 'sim-cyberbullying-1',
+    categoria: 'cyberbullying',
+    radarKey: 'cyberbullying',
+    tituloCategoria: 'Cenário 4 • Cyberbullying',
+    badgeAssociadaId: 'defensor-respeito',
+    nomeBadge: 'Escudo Anti-Cyberbullying',
     xpRecompensa: 70,
     cenarioFundamental:
-      'Um colega criou uma montagem usando o rosto de outro estudante sem permissão e quer espalhar na internet. O que dizem as leis brasileiras (ECA, LGPD e Marco Civil da Internet)?',
+      'Um colega usou um aplicativo de IA para criar uma figurinha zombando do rosto de outro estudante da sala sem permissão e começou a espalhar no grupo. Qual é a atitude de um Guardião Digital?',
     cenarioMedio:
-      'Em um debate sobre direitos digitais na escola, surge a dúvida: a imagem, a honra e os dados pessoais de crianças e adolescentes são protegidos pela legislação brasileira no ambiente digital?',
+      'Circula em um grupo estudantil uma montagem sintética difamatória feita com IA usando a foto de um colega. Considerando o ECA, a LGPD (Art. 14) e a Lei de Combate ao Bullying/Cyberbullying, como agir?',
     opcoes: [
       {
-        id: 'cd-a',
+        id: 'cb-a',
         texto:
-          'O ECA (Estatuto da Criança e do Adolescente), a LGPD (Art. 14) e o Marco Civil da Internet protegem a imagem, a dignidade e os dados pessoais, proibindo cyberbullying e exposição não autorizada.',
+          'Não encaminhar o conteúdo, acolher o colega afetado, preservar os registros e acionar imediatamente a coordenação pedagógica ou um adulto responsável — manipulação de imagem sem consentimento fere o ECA e a LGPD.',
         correta: true,
         explicacao:
-          'Exatamente! A cidadania digital combina direitos e deveres: o ECA protege a dignidade de crianças e adolescentes, a LGPD protege seus dados pessoais e o Marco Civil promove o uso ético e seguro da rede.',
+          'Atitude exemplar! Interromper o compartilhamento, oferecer apoio e acionar a escola protege a vítima. O ECA e a LGPD protegem a imagem, a honra e os dados de crianças e adolescentes.',
       },
       {
-        id: 'cd-b',
+        id: 'cb-b',
         texto:
-          'Se foi feito por Inteligência Artificial ou for só "brincadeira", não existe nenhuma regra ou responsabilidade.',
+          'Rir e encaminhar para outros grupos porque foi feito por Inteligência Artificial e seria apenas "brincadeira".',
         correta: false,
         explicacao:
-          'Incorreto! Usar IA para constranger, expor ou manipular a imagem de colegas viola o ECA, a LGPD e as normas de convivência escolar.',
+          'Incorreto! Usar IA para constranger, humilhar ou expor colegas configura cyberbullying, causa sofrimento real e viola o ECA e a LGPD.',
       },
       {
-        id: 'cd-c',
+        id: 'cb-c',
         texto:
-          'Apenas adultos têm direitos de privacidade na internet; estudantes não estão incluídos na LGPD.',
+          'Criar outra montagem ofensiva para se vingar de quem começou.',
         correta: false,
         explicacao:
-          'Pelo contrário! O Artigo 14 da LGPD dedica proteção especial e prioritária aos dados pessoais de crianças e adolescentes.',
+          'Retaliar com outra agressão digital amplifica a violência escolar e também viola os direitos de imagem e respeito.',
       },
     ],
   },
 ];
 
-export const RiskSimulator: React.FC = () => {
-  const { faixaEtaria, concluirFase, fasesConcluidas } = useApp();
-  const [indiceAtual, setIndiceAtual] = useState(0);
+export interface RiskSimulatorProps {
+  initialScenarioIndex?: number;
+}
+
+export const RiskSimulator: React.FC<RiskSimulatorProps> = ({
+  initialScenarioIndex = 0,
+}) => {
+  const { faixaEtaria, concluirFase, fasesConcluidas, turmaDoAluno } = useApp();
+  const [indiceAtual, setIndiceAtual] = useState(initialScenarioIndex);
   const [opcaoEscolhidaId, setOpcaoEscolhidaId] = useState<string | null>(null);
 
-  const questaoAtual = CENARIOS_SIMULADOR[indiceAtual];
+  useEffect(() => {
+    setIndiceAtual(initialScenarioIndex);
+    setOpcaoEscolhidaId(null);
+  }, [initialScenarioIndex]);
+
+  const questaoAtual = CENARIOS_SIMULADOR[indiceAtual] || CENARIOS_SIMULADOR[0];
   const opcaoSelecionada = questaoAtual.opcoes.find(
     (o) => o.id === opcaoEscolhidaId
   );
@@ -202,7 +218,8 @@ export const RiskSimulator: React.FC = () => {
       concluirFase(
         questaoAtual.id,
         questaoAtual.xpRecompensa,
-        questaoAtual.badgeAssociadaId
+        questaoAtual.badgeAssociadaId,
+        questaoAtual.radarKey
       );
     }
   };
@@ -215,7 +232,8 @@ export const RiskSimulator: React.FC = () => {
             Simulador de Cenários de Risco
           </h2>
           <p className="text-xs sm:text-sm gp-text-secondary">
-            Escolha uma das 4 missões práticas para ganhar XP e desbloquear conquistas:
+            Pratique decisões seguras para ganhar XP para a turma{' '}
+            <strong className="gp-text-primary">{turmaDoAluno.nomeCurto}</strong>:
           </p>
         </div>
       </div>
@@ -233,7 +251,7 @@ export const RiskSimulator: React.FC = () => {
             ) : cen.categoria === 'vazamento' ? (
               <ShieldAlert className="w-4 h-4" />
             ) : (
-              <Scale className="w-4 h-4" />
+              <HeartHandshake className="w-4 h-4" />
             );
 
           return (
@@ -257,7 +275,7 @@ export const RiskSimulator: React.FC = () => {
                   }`}
                 >
                   {iconeMissao}
-                  <span>Fase 0{idx + 1}</span>
+                  <span>Cenário 0{idx + 1}</span>
                 </span>
                 {concluida && (
                   <CheckCircle2
@@ -289,7 +307,7 @@ export const RiskSimulator: React.FC = () => {
       {/* Card Principal do Desafio */}
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="ciano">{questaoAtual.tituloCategoria}</Badge>
             <Badge variant="roxo">
               {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
@@ -298,7 +316,7 @@ export const RiskSimulator: React.FC = () => {
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
             <Award className="w-4 h-4" />
             <span>
-              +{questaoAtual.xpRecompensa} XP • Badge: {questaoAtual.nomeBadge}
+              +{questaoAtual.xpRecompensa} XP para {turmaDoAluno.nomeCurto}
             </span>
           </span>
         </div>
@@ -357,14 +375,13 @@ export const RiskSimulator: React.FC = () => {
                 : 'bg-amber-500/10 border-amber-500/40'
             }`}
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-bold text-sm gp-text-primary">
                 {opcaoSelecionada.correta ? (
                   <>
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                     <span>
-                      Resposta Certa! Você conquistou a Badge &ldquo;
-                      {questaoAtual.nomeBadge}&rdquo;!
+                      Resposta Certa! Badge &ldquo;{questaoAtual.nomeBadge}&rdquo; conquistada!
                     </span>
                   </>
                 ) : (
@@ -375,7 +392,9 @@ export const RiskSimulator: React.FC = () => {
                 )}
               </div>
               {opcaoSelecionada.correta && (
-                <Badge variant="sucesso">+{questaoAtual.xpRecompensa} XP</Badge>
+                <Badge variant="sucesso">
+                  +{questaoAtual.xpRecompensa} XP ({turmaDoAluno.nomeCurto})
+                </Badge>
               )}
             </div>
 
@@ -397,7 +416,7 @@ export const RiskSimulator: React.FC = () => {
                     setOpcaoEscolhidaId(null);
                   }}
                 >
-                  Próxima Missão
+                  Próximo Cenário
                 </Botao>
               ) : (
                 <Botao

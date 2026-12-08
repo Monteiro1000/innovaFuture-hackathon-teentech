@@ -1,12 +1,11 @@
 import React from 'react';
 import {
   CheckCircle2,
-  Lock,
   Play,
-  ShieldCheck,
-  BrainCircuit,
+  ShieldAlert,
   Eye,
-  Scale,
+  SearchCheck,
+  HeartHandshake,
 } from 'lucide-react';
 import { Card, Badge, Botao } from '@/components/brand';
 import { useApp } from '@/context/AppContext';
@@ -14,93 +13,109 @@ import { useApp } from '@/context/AppContext';
 interface EtapaTrilha {
   id: string;
   ordem: number;
+  categoriaTag: string;
   tituloFundamental: string;
   descricaoFundamental: string;
   tituloMedio: string;
   descricaoMedio: string;
   xp: number;
   destinoAba: 'laboratorio' | 'simulador';
+  cenarioIndex?: number;
   icone: React.ReactNode;
 }
 
 const ETAPAS_JORNADA: EtapaTrilha[] = [
   {
-    id: 'trilha-fund-1',
+    id: 'sim-vazamento-1',
     ordem: 1,
-    tituloFundamental: 'Fase 1: O Segredo do Crachá Invisível',
+    categoriaTag: 'Vazamento de Dados',
+    tituloFundamental: 'Vazamento de Dados: O Segredo do Crachá Invisível',
     descricaoFundamental:
-      'Aprenda por que não devemos contar nosso nome completo, escola e bairro para robôs na internet.',
-    tituloMedio: 'Módulo 1: Autodeterminação Informativa & Privacidade em LLMs',
+      'Aprenda por que nunca devemos digitar CPF, telefone, nome completo, escola ou bairro em conversas com IA.',
+    tituloMedio: 'Vazamento de Dados: Privacidade em LLMs e LGPD (Art. 14)',
     descricaoMedio:
-      'Como funcionam os modelos de linguagem e por que dados pessoais inseridos em prompts podem vazar.',
+      'Entenda como dados pessoais inseridos em prompts podem vazar e pratique técnicas de anonimização local.',
     xp: 50,
-    destinoAba: 'laboratorio',
-    icone: <ShieldCheck className="w-5 h-5 text-[#1AA3C4] dark:text-[#3CC7E8]" />,
-  },
-  {
-    id: 'trilha-fund-2',
-    ordem: 2,
-    tituloFundamental: 'Fase 2: Academia do Cérebro Forte',
-    descricaoFundamental:
-      'Descubra como usar a IA para dar ideias de pesquisa sem deixar seu cérebro preguiçoso!',
-    tituloMedio: 'Módulo 2: Coautoria Crítica vs. Terceirização Cognitiva',
-    descricaoMedio:
-      'Metodologias para utilizar assistentes generativos como estruturadores de tópicos em redações e pesquisas.',
-    xp: 60,
-    destinoAba: 'laboratorio',
-    icone: <BrainCircuit className="w-5 h-5 text-[#9847EE]" />,
+    destinoAba: 'simulador',
+    cenarioIndex: 2,
+    icone: <ShieldAlert className="w-5 h-5 text-[#1AA3C4] dark:text-[#3CC7E8]" />,
   },
   {
     id: 'sim-deepfake-1',
-    ordem: 3,
-    tituloFundamental: 'Fase 3: Caçadores de Ilusões (Deepfakes & Fontes)',
+    ordem: 2,
+    categoriaTag: 'Deepfakes',
+    tituloFundamental: 'Deepfakes: Caçadores de Vídeos e Áudios Falsos',
     descricaoFundamental:
-      'Treine seus olhos para perceber vídeos inventados por computador e notícias sem comprovação.',
-    tituloMedio: 'Módulo 3: Mídias Sintéticas, Alucinações e Checagem Cruzada',
+      'Treine seus olhos e ouvidos para descobrir rostos borrados, falhas na fala e golpes com vídeos gerados por IA.',
+    tituloMedio: 'Deepfakes: Análise Forense de Mídias Sintéticas e Golpes',
     descricaoMedio:
-      'Análise de sinais visuais e sonoros de deepfakes e verificação de referências acadêmicas.',
-    xp: 75,
+      'Identifique artefatos temporais, clonagem de voz e protocolos de checagem institucional contra engenharia social.',
+    xp: 60,
     destinoAba: 'simulador',
-    icone: <Eye className="w-5 h-5 text-amber-500" />,
+    cenarioIndex: 0,
+    icone: <Eye className="w-5 h-5 text-[#9847EE]" />,
   },
   {
-    id: 'sim-cidadania-1',
-    ordem: 4,
-    tituloFundamental: 'Fase 4: Guardiões da Cidadania Digital',
+    id: 'sim-fontes-1',
+    ordem: 3,
+    categoriaTag: 'Verificação de Fontes / Desinformação',
+    tituloFundamental: 'Verificação de Fontes: Detetive Contra Fake News',
     descricaoFundamental:
-      'Conheça seus direitos e deveres no ECA, na LGPD e no Marco Civil para proteger toda a escola.',
-    tituloMedio: 'Módulo 4: Marco Legal Brasileiro (LGPD, ECA e Marco Civil)',
+      'Descubra como checar autor, data e livros confiáveis antes de acreditar em postagens virais ou respostas da IA.',
+    tituloMedio: 'Verificação de Fontes: Alucinações de IA e Checagem Cruzada',
     descricaoMedio:
-      'Estudo de casos práticos sobre proteção de dados de menores (Art. 14 da LGPD) e convivência digital.',
-    xp: 100,
+      'Detecte referências inventadas por modelos generativos e aplique checagem em fontes primárias e científicas.',
+    xp: 60,
     destinoAba: 'simulador',
-    icone: <Scale className="w-5 h-5 text-emerald-500" />,
+    cenarioIndex: 1,
+    icone: <SearchCheck className="w-5 h-5 text-amber-500" />,
+  },
+  {
+    id: 'sim-cyberbullying-1',
+    ordem: 4,
+    categoriaTag: 'Cyberbullying',
+    tituloFundamental: 'Cyberbullying: Escudo de Respeito e Proteção (ECA)',
+    descricaoFundamental:
+      'Saiba o que fazer diante de montagens ofensivas feitas com IA, como acolher colegas e pedir ajuda de adultos.',
+    tituloMedio: 'Cyberbullying & Ética Digital: ECA, LGPD e Marco Civil',
+    descricaoMedio:
+      'Analise responsabilidades legais sobre manipulação de imagem com IA, preservação de provas e cultura de paz digital.',
+    xp: 70,
+    destinoAba: 'simulador',
+    cenarioIndex: 3,
+    icone: <HeartHandshake className="w-5 h-5 text-emerald-500" />,
   },
 ];
 
 export interface LiteracyTracksProps {
-  onIrParaAba: (aba: 'laboratorio' | 'simulador') => void;
+  onIrParaAba: (aba: 'laboratorio' | 'simulador', cenarioIdx?: number) => void;
 }
 
 export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) => {
-  const { faixaEtaria, setFaixaEtaria, fasesConcluidas } = useApp();
+  const { faixaEtaria, setFaixaEtaria, fasesConcluidas, turmaDoAluno } = useApp();
 
   return (
     <div className="space-y-5">
-      {/* Alternador Fundamental vs Médio */}
+      {/* Cabeçalho adaptado automaticamente à turma */}
       <Card className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="text-base sm:text-lg font-extrabold gp-text-primary">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={faixaEtaria === 'fundamental' ? 'roxo' : 'ciano'}>
+              Nível da Turma {turmaDoAluno.nomeCurto}:{' '}
+              {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
+            </Badge>
+          </div>
+          <h2 className="text-base sm:text-lg font-extrabold gp-text-primary pt-1">
             {faixaEtaria === 'fundamental'
-              ? 'Trilha Ensino Fundamental (Linguagem Lúdica)'
-              : 'Trilha Ensino Médio (Pensamento Crítico & Pesquisa)'}
+              ? 'Trilhas & Cenários de Risco — Ensino Fundamental'
+              : 'Trilhas & Cenários de Risco — Ensino Médio'}
           </h2>
           <p className="text-xs gp-text-secondary">
-            Alterne a faixa etária para adaptar o vocabulário das missões:
+            Complexidade adaptada automaticamente para a faixa etária da sua turma. Você também pode pré-visualizar o outro nível:
           </p>
         </div>
 
-        <div className="inline-flex items-center p-1 rounded-full gp-subtle-surface">
+        <div className="inline-flex items-center p-1 rounded-full gp-subtle-surface shrink-0">
           <button
             type="button"
             onClick={() => setFaixaEtaria('fundamental')}
@@ -126,28 +141,22 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
         </div>
       </Card>
 
-      {/* Lista de Etapas da Trilha */}
+      {/* 4 Cards Interativos de Cenários de Risco */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {ETAPAS_JORNADA.map((etapa, idx) => {
+        {ETAPAS_JORNADA.map((etapa) => {
           const concluida = fasesConcluidas.includes(etapa.id);
-          const desbloqueada =
-            idx === 0 ||
-            concluida ||
-            fasesConcluidas.includes(ETAPAS_JORNADA[idx - 1].id);
 
           return (
             <Card
               key={etapa.id}
-              className="flex flex-col justify-between gap-4"
+              className="flex flex-col justify-between gap-4 hover:border-[#9847EE]"
             >
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <div className="w-9 h-9 rounded-xl gp-subtle-surface flex items-center justify-center">
                       {concluida ? (
                         <CheckCircle2 className="w-5 h-5 text-emerald-500" />
-                      ) : !desbloqueada ? (
-                        <Lock className="w-4 h-4 gp-text-secondary" />
                       ) : (
                         etapa.icone
                       )}
@@ -156,7 +165,15 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
                       {concluida ? 'Concluída' : `+${etapa.xp} XP`}
                     </Badge>
                   </div>
+
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full gp-subtle-surface gp-text-secondary">
+                    {faixaEtaria === 'fundamental' ? 'Fundamental' : 'Ensino Médio'}
+                  </span>
                 </div>
+
+                <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#1AA3C4] dark:text-[#3CC7E8]">
+                  {etapa.categoriaTag}
+                </span>
 
                 <h3 className="text-sm sm:text-base font-extrabold gp-text-primary">
                   {faixaEtaria === 'fundamental'
@@ -171,17 +188,18 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
                 </p>
               </div>
 
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
                 <Botao
                   variant="primario"
                   size="sm"
                   iconLeft={<Play className="w-3.5 h-3.5 fill-current" />}
-                  onClick={() => onIrParaAba(etapa.destinoAba)}
+                  onClick={() => onIrParaAba(etapa.destinoAba, etapa.cenarioIndex)}
                 >
-                  {etapa.destinoAba === 'laboratorio'
-                    ? 'Praticar no Laboratório'
-                    : 'Jogar no Simulador'}
+                  Praticar cenário
                 </Botao>
+                <span className="text-[11px] font-semibold gp-text-secondary">
+                  Pontua para {turmaDoAluno.nomeCurto}
+                </span>
               </div>
             </Card>
           );
