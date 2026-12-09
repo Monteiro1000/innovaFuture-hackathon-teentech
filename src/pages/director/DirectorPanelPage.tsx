@@ -15,7 +15,6 @@ import {
   X,
   ArrowLeftRight,
   Lock,
-  Sparkles,
 } from 'lucide-react';
 import {
   BannerGP,
@@ -237,9 +236,9 @@ export const DirectorPanelPage: React.FC = () => {
         <Card className="space-y-2.5">
           <div className="flex items-center justify-between">
             <Users className="w-5 h-5 text-[#9847EE]" />
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full gp-subtle-surface gp-text-secondary">
+            <Badge variant="lilas" icon={null}>
               {ocupacaoPlanoPct}% do plano
-            </span>
+            </Badge>
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold gp-text-primary">
             {totalAlunosEscola}{' '}
@@ -459,7 +458,7 @@ export const DirectorPanelPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="inline-flex items-center p-1 rounded-full gp-subtle-surface">
+          <div className="inline-flex items-center p-1 rounded-xl gp-subtle-surface">
             {(
               [
                 { id: 'todas', label: 'Todas' },
@@ -471,7 +470,7 @@ export const DirectorPanelPage: React.FC = () => {
                 key={opt.id}
                 type="button"
                 onClick={() => setFiltroSegmento(opt.id)}
-                className={`px-3 py-1 rounded-full text-xs font-bold gp-transition ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold gp-transition ${
                   filtroSegmento === opt.id
                     ? 'bg-[#9847EE] text-white'
                     : 'gp-text-secondary hover:gp-text-primary'
@@ -515,9 +514,8 @@ export const DirectorPanelPage: React.FC = () => {
                           {turma.nomeCurto}
                         </span>
                         {isTurmaDemo && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3CC7E8]/20 text-[#0E7490] dark:text-[#3CC7E8] text-[10px] font-extrabold">
-                            <Sparkles className="w-2.5 h-2.5" />
-                            Demo ativa
+                          <span className="text-[11px] font-bold text-[#0D7E9A] dark:text-[#3CC7E8]">
+                            • Demo ativa
                           </span>
                         )}
                       </div>
@@ -556,8 +554,8 @@ export const DirectorPanelPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3.5 pl-3 text-right">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-extrabold">
-                        BNCC {turma.aderenciaBnccPct}% • PNED {turma.aderenciaPnedPct}%
+                      <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">
+                        BNCC {turma.aderenciaBnccPct}% <span className="opacity-40">|</span> PNED {turma.aderenciaPnedPct}%
                       </span>
                     </td>
                   </tr>
@@ -578,19 +576,19 @@ export const DirectorPanelPage: React.FC = () => {
                 <CreditCard className="w-4 h-4" />
                 Assinatura Institucional
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-bold">
+              <Badge variant="sucesso" icon={null}>
                 Ativa
-              </span>
+              </Badge>
             </div>
 
             <div>
               <h3 className="text-xl font-extrabold text-white">
-                Plano Escola Pro
+                Plano Escolar • R$ 249,00/mês
               </h3>
               <p className="text-xs text-[#D9CBE7] mt-1">
                 Código da escola:{' '}
                 <strong className="text-[#3CC7E8]">{codigoEscolaPadrao}</strong> • Até{' '}
-                {capacidadePlanoEscola} alunos anônimos simultâneos.
+                {capacidadePlanoEscola} estudantes (+ R$ 1,50 / aluno adicional).
               </p>
             </div>
 
@@ -670,8 +668,8 @@ export const DirectorPanelPage: React.FC = () => {
             {/* Cabeçalho do Relatório */}
             <div className="flex items-start justify-between gap-4 border-b border-[#AF81E9]/30 pb-4">
               <div className="space-y-2">
-                <LogoGuardianPrompt variant="horizontal" tone="escuro" size={32} className="dark:hidden" />
-                <LogoGuardianPrompt variant="horizontal" tone="claro" size={32} className="hidden dark:inline-flex" />
+                <LogoGuardianPrompt variant="horizontal" tone="escuro" size={34} className="dark:hidden" />
+                <LogoGuardianPrompt variant="horizontal" tone="mono" size={34} className="hidden dark:inline-flex" />
                 <h2
                   id="titulo-relatorio-conformidade"
                   className="text-lg sm:text-xl font-extrabold"

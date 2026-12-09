@@ -3,13 +3,12 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
   Zap,
   Trophy,
-  Sparkles,
   ShieldCheck,
   Compass,
   FlaskConical,
   ArrowLeftRight,
 } from 'lucide-react';
-import { BannerGP, Card, Badge } from '@/components/brand';
+import { BannerGP, Card } from '@/components/brand';
 import { PromptLab } from '@/components/student/PromptLab';
 import { RiskSimulator } from '@/components/student/RiskSimulator';
 import { LiteracyTracks } from '@/components/student/LiteracyTracks';
@@ -104,11 +103,11 @@ export const StudentDashboardPage: React.FC = () => {
               <h2 className="text-base sm:text-lg font-extrabold gp-text-primary leading-tight">
                 {alunoSessao.nick}
               </h2>
-              <Badge variant="roxo" icon={<Sparkles className="w-3 h-3" />}>
+              <span className="text-xs font-extrabold text-[#8334DA] dark:text-[#3CC7E8] border-l-2 border-[#9847EE] dark:border-[#3CC7E8] pl-2">
                 {turmaDoAluno.nomeCurto}
-              </Badge>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full gp-subtle-surface gp-text-secondary">
-                {faixaEtaria === 'fundamental' ? 'Fundamental' : 'Ensino Médio'}
+              </span>
+              <span className="text-xs font-semibold gp-text-secondary">
+                • {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
               </span>
             </div>
             <p className="text-xs gp-text-secondary flex items-center gap-1.5">

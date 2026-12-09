@@ -37,7 +37,7 @@ export const Botao: React.FC<BotaoProps> = ({
     fantasma:
       'gp-card-surface hover:border-[#9847EE] gp-text-primary',
     perigo:
-      'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25',
+      'bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/35 hover:bg-rose-500/20',
   };
 
   const sizeClasses: Record<NonNullable<BotaoProps['size']>, string> = {

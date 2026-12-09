@@ -85,13 +85,13 @@ export const Header: React.FC = () => {
       )}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Logo à esquerda */}
+        {/* Logo Oficial à esquerda */}
         <Link
           to="/"
           className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3CC7E8] rounded-lg py-1"
           aria-label="Guardian Prompt - Página Inicial"
         >
-          <LogoGuardianPrompt variant="horizontal" tone="claro" size={32} />
+          <LogoGuardianPrompt variant="horizontal" tone="mono" size={34} />
         </Link>
 
         {/* Navegação Desktop */}
@@ -102,10 +102,24 @@ export const Header: React.FC = () => {
           >
             <button
               type="button"
-              onClick={() => irParaSecao('como-funciona')}
+              onClick={() => irParaSecao('dinamica')}
               className="text-sm font-medium text-[#D9CBE7] hover:text-white gp-transition"
             >
-              Como funciona
+              Dinâmica
+            </button>
+            <button
+              type="button"
+              onClick={() => irParaSecao('perfis')}
+              className="text-sm font-medium text-[#D9CBE7] hover:text-white gp-transition"
+            >
+              Perfis
+            </button>
+            <button
+              type="button"
+              onClick={() => irParaSecao('precos')}
+              className="text-sm font-medium text-[#D9CBE7] hover:text-white gp-transition"
+            >
+              Preços
             </button>
             <button
               type="button"
@@ -118,7 +132,7 @@ export const Header: React.FC = () => {
               to="/identidade"
               className="text-sm font-medium text-[#D9CBE7] hover:text-white gp-transition"
             >
-              Identidade
+              Marca
             </Link>
 
             <button
@@ -161,7 +175,7 @@ export const Header: React.FC = () => {
                   setPerfil('aluno');
                   navigate('/aluno');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold gp-transition ${
                   isMeuEspacoActive
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -177,7 +191,7 @@ export const Header: React.FC = () => {
                   setPerfil('aluno');
                   navigate('/aluno?aba=trilhas');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold gp-transition ${
                   isTrilhasActive
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -193,7 +207,7 @@ export const Header: React.FC = () => {
                   setPerfil('professor');
                   navigate('/professor');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold gp-transition ${
                   isProfessorRoute
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -209,7 +223,7 @@ export const Header: React.FC = () => {
                   setPerfil('gestor');
                   navigate('/gestor');
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold gp-transition ${
                   isDirectorRoute
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -221,7 +235,7 @@ export const Header: React.FC = () => {
 
               <Link
                 to="/identidade"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold gp-transition ${
                   location.pathname === '/identidade'
                     ? 'bg-[#D9CBE7] text-[#3F2757]'
                     : 'text-[#D9CBE7] hover:text-white hover:bg-white/10'
@@ -256,7 +270,7 @@ export const Header: React.FC = () => {
               {/* Botão discreto "Trocar Perfil" acessível em todas as telas */}
               <Link
                 to="/entrar"
-                className="inline-flex items-center gap-2 pl-2.5 pr-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#3F2757] text-white border border-white/20 text-xs font-bold gp-transition"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-[#3F2757] text-white border border-white/20 text-xs font-bold gp-transition"
                 title={`Perfil atual: ${labelPerfilAtivo}. Clique para trocar de perfil.`}
               >
                 {isStudentRoute && (
@@ -278,7 +292,7 @@ export const Header: React.FC = () => {
           {!isDemoSelector && (
             <Link
               to="/entrar"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold text-white"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-bold text-white"
             >
               <ArrowLeftRight className="w-3 h-3 text-[#3CC7E8]" />
               <span>Trocar Perfil</span>

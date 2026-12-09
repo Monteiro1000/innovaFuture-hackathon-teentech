@@ -37,7 +37,8 @@ export const BannerGP: React.FC<BannerGPProps> = ({
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div className="lg:col-span-8 space-y-3.5">
           {tag && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#AF81E9]/35 text-[#D9CBE7] text-[11px] font-bold tracking-wider uppercase">
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#3CC7E8]">
+              <span className="w-5 h-px bg-[#3CC7E8] shrink-0" aria-hidden="true" />
               <span>{tag}</span>
             </div>
           )}

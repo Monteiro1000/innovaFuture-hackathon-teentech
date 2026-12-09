@@ -12,7 +12,6 @@ import {
   Radar,
   Scale,
   Trophy,
-  Sparkles,
   ArrowLeftRight,
   Lock,
 } from 'lucide-react';
@@ -151,7 +150,7 @@ export const TeacherPanelPage: React.FC = () => {
       id: 'deepfakes',
       titulo: 'Reconhecimento de deepfakes',
       pct: Math.round((r.deepfakes / somaRadar) * 100),
-      cor: 'bg-amber-500',
+      cor: 'bg-rose-500',
       recomendacao:
         'Realize uma aula prática analisando sinais visuais e sonoros de mídias sintéticas.',
     },
@@ -260,7 +259,7 @@ export const TeacherPanelPage: React.FC = () => {
                 key={turma.id}
                 type="button"
                 onClick={() => setTurmaAtivaId(turma.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold gp-transition ${
                   ativa
                     ? 'bg-[#9847EE] text-white shadow-sm'
                     : 'gp-subtle-surface gp-text-secondary hover:gp-text-primary'
@@ -269,11 +268,12 @@ export const TeacherPanelPage: React.FC = () => {
                 <span>{turma.nomeCurto}</span>
                 {isTurmaAluno && (
                   <span
-                    className={`w-2 h-2 rounded-full ${
-                      ativa ? 'bg-[#3CC7E8]' : 'bg-emerald-500'
+                    className={`text-[10px] font-extrabold ${
+                      ativa ? 'text-[#3CC7E8]' : 'text-[#8334DA] dark:text-[#3CC7E8]'
                     }`}
-                    title="Turma ativa do aluno na demonstração"
-                  />
+                  >
+                    • ativa
+                  </span>
                 )}
               </button>
             );
@@ -421,9 +421,8 @@ export const TeacherPanelPage: React.FC = () => {
           </div>
 
           {/* Foco sugerido para a aula */}
-          <div className="p-4 rounded-xl bg-[#F3EDF9] dark:bg-[#342049] border-l-4 border-l-[#3CC7E8] space-y-1">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#9847EE] dark:text-[#3CC7E8] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="p-4 rounded-xl bg-[#F3EDF9] dark:bg-[#2A193D] border-l-2 border-l-[#3CC7E8] space-y-1">
+            <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8334DA] dark:text-[#3CC7E8] block">
               O que trabalhar em sala agora
             </span>
             <p className="text-xs sm:text-sm font-semibold gp-text-primary">
@@ -475,8 +474,8 @@ export const TeacherPanelPage: React.FC = () => {
                           {aluno.nick}
                         </span>
                         {isSessaoAtual && (
-                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#3CC7E8] text-[#3F2757]">
-                            Sessão atual
+                          <span className="text-[11px] font-bold text-[#0D7E9A] dark:text-[#3CC7E8]">
+                            • Sessão atual
                           </span>
                         )}
                       </div>
@@ -515,9 +514,14 @@ export const TeacherPanelPage: React.FC = () => {
                 Status de cumprimento das habilidades de Educação Digital (PNED) na turma {turmaAtual.nomeCurto}.
               </p>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Badge variant="roxo">BNCC {turmaAtual.aderenciaBnccPct}%</Badge>
-              <Badge variant="sucesso">PNED {turmaAtual.aderenciaPnedPct}%</Badge>
+            <div className="flex items-center gap-2 text-xs font-extrabold">
+              <span className="text-[#8334DA] dark:text-[#AF81E9]">
+                BNCC {turmaAtual.aderenciaBnccPct}%
+              </span>
+              <span className="opacity-40 gp-text-secondary">|</span>
+              <span className="text-emerald-700 dark:text-emerald-400">
+                PNED {turmaAtual.aderenciaPnedPct}%
+              </span>
             </div>
           </div>
 

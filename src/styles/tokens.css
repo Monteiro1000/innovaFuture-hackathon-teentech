@@ -3,39 +3,50 @@
 @tailwind utilities;
 
 :root {
-  /* Paleta Oficial Guardian Prompt */
+  /* ==========================================================================
+   * PALETA OFICIAL GUARDIAN PROMPT (Fonte Única da Verdade — Guia de Marca PDF)
+   * ========================================================================== */
   --gp-roxo-escuro: #3F2757;
+  --gp-roxo-profundo: #140B21;
   --gp-roxo: #9847EE;
+  --gp-roxo-hover: #8334DA;
   --gp-lilas: #AF81E9;
   --gp-lilas-claro: #D9CBE7;
   --gp-ciano: #3CC7E8;
+  --gp-ciano-hover: #27B3D4;
   --gp-branco: #FFFFFF;
 
-  /* Cores de Estado */
-  --gp-sucesso: #22C55E;
-  --gp-atencao: #EAB308;
+  /* Estados Semânticos (Contraste AA/AAA) */
+  --gp-sucesso: #16A34A;
+  --gp-atencao: #D97706;
   --gp-info: #3CC7E8;
   --gp-sugestao: #9847EE;
 
-  /* Superfícies — Modo Claro por padrão (conforme as telas de referência) */
-  --gp-page-bg: #F8F6FB;
+  /* Superfícies & Contraste — Modo Claro (Padrão) */
+  --gp-page-bg: #F7F4FB;
   --gp-surface: #FFFFFF;
-  --gp-surface-subtle: #F2ECF9;
+  --gp-surface-subtle: #F1EAF8;
+  --gp-surface-glass: rgba(255, 255, 255, 0.82);
   --gp-text-main: #3F2757;
-  --gp-text-muted: #66527A;
-  --gp-border: rgba(175, 129, 233, 0.25);
-  --gp-card-shadow: 0 8px 28px rgba(63, 39, 87, 0.07);
-  --gp-ciano-heading: #1AA3C4;
+  --gp-text-muted: #58436E;
+  --gp-border: rgba(175, 129, 233, 0.28);
+  --gp-border-strong: rgba(152, 71, 238, 0.42);
+  --gp-card-shadow: 0 10px 30px rgba(63, 39, 87, 0.08);
+  --gp-card-shadow-hover: 0 18px 42px rgba(63, 39, 87, 0.14);
+  --gp-ciano-heading: #0D7E9A;
 }
 
 html.dark {
-  --gp-page-bg: #1D122B;
-  --gp-surface: #2B1B3D;
-  --gp-surface-subtle: #36224C;
+  --gp-page-bg: #140B21;
+  --gp-surface: #231434;
+  --gp-surface-subtle: #2F1C45;
+  --gp-surface-glass: rgba(35, 20, 52, 0.78);
   --gp-text-main: #FFFFFF;
   --gp-text-muted: #D9CBE7;
   --gp-border: rgba(175, 129, 233, 0.28);
-  --gp-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --gp-border-strong: rgba(60, 199, 232, 0.45);
+  --gp-card-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+  --gp-card-shadow-hover: 0 20px 48px rgba(152, 71, 238, 0.22);
   --gp-ciano-heading: #3CC7E8;
 }
 
@@ -58,11 +69,11 @@ html.dark {
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.18;
+    line-height: 1.15;
   }
 }
 
-/* Utilitários reativos ao tema Claro/Escuro */
+/* Superfícies & Utilitários Reativos ao Tema */
 .gp-page-surface {
   background-color: var(--gp-page-bg);
   color: var(--gp-text-main);
@@ -75,9 +86,35 @@ html.dark {
   box-shadow: var(--gp-card-shadow);
 }
 
+.gp-card-surface:hover {
+  box-shadow: var(--gp-card-shadow-hover);
+}
+
 .gp-subtle-surface {
   background-color: var(--gp-surface-subtle);
   color: var(--gp-text-main);
+}
+
+.gp-glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(63, 39, 87, 0.78) 0%,
+    rgba(20, 11, 33, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(175, 129, 233, 0.34);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.gp-glass-card {
+  background-color: var(--gp-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--gp-border);
+  box-shadow: var(--gp-card-shadow);
 }
 
 .gp-text-primary {
@@ -92,17 +129,27 @@ html.dark {
   color: var(--gp-ciano-heading);
 }
 
+.gp-gradient-hero {
+  background: radial-gradient(
+      circle at 75% 42%,
+      rgba(152, 71, 238, 0.24) 0%,
+      rgba(60, 199, 232, 0.1) 28%,
+      transparent 60%
+    ),
+    linear-gradient(135deg, #140B21 0%, #241338 48%, #3F2757 100%);
+}
+
 /* Escala tipográfica responsiva com clamp() */
 .gp-h1 {
-  font-size: clamp(2rem, 3.6vw + 0.5rem, 3.35rem);
+  font-size: clamp(2.1rem, 3.8vw + 0.5rem, 3.55rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .gp-h2 {
-  font-size: clamp(1.5rem, 2.4vw + 0.4rem, 2.35rem);
+  font-size: clamp(1.55rem, 2.5vw + 0.4rem, 2.45rem);
   font-weight: 800;
-  line-height: 1.16;
+  line-height: 1.14;
 }
 
 .gp-h3 {
@@ -133,6 +180,27 @@ html.dark {
 
 .gp-step-enter {
   animation: gpStepEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gpShieldScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+.gp-shield-scan {
+  animation: gpShieldScan 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media print {

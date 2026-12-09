@@ -68,7 +68,7 @@ const ETAPAS_JORNADA: EtapaTrilha[] = [
     xp: 60,
     destinoAba: 'simulador',
     cenarioIndex: 1,
-    icone: <SearchCheck className="w-5 h-5 text-amber-500" />,
+    icone: <SearchCheck className="w-5 h-5 text-[#9847EE]" />,
   },
   {
     id: 'sim-cyberbullying-1',
@@ -100,8 +100,8 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
       <Card className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={faixaEtaria === 'fundamental' ? 'roxo' : 'ciano'}>
-              Nível da Turma {turmaDoAluno.nomeCurto}:{' '}
+            <Badge eyebrow variant={faixaEtaria === 'fundamental' ? 'roxo' : 'ciano'}>
+              Turma {turmaDoAluno.nomeCurto} •{' '}
               {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
             </Badge>
           </div>
@@ -115,11 +115,11 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
           </p>
         </div>
 
-        <div className="inline-flex items-center p-1 rounded-full gp-subtle-surface shrink-0">
+        <div className="inline-flex items-center p-1 rounded-xl gp-subtle-surface shrink-0">
           <button
             type="button"
             onClick={() => setFaixaEtaria('fundamental')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold gp-transition ${
               faixaEtaria === 'fundamental'
                 ? 'bg-[#9847EE] text-white'
                 : 'gp-text-secondary hover:gp-text-primary'
@@ -130,7 +130,7 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
           <button
             type="button"
             onClick={() => setFaixaEtaria('medio')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold gp-transition ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold gp-transition ${
               faixaEtaria === 'medio'
                 ? 'bg-[#9847EE] text-white'
                 : 'gp-text-secondary hover:gp-text-primary'
@@ -161,12 +161,12 @@ export const LiteracyTracks: React.FC<LiteracyTracksProps> = ({ onIrParaAba }) =
                         etapa.icone
                       )}
                     </div>
-                    <Badge variant={concluida ? 'sucesso' : 'roxo'}>
+                    <Badge variant={concluida ? 'sucesso' : 'roxo'} accentBar>
                       {concluida ? 'Concluída' : `+${etapa.xp} XP`}
                     </Badge>
                   </div>
 
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full gp-subtle-surface gp-text-secondary">
+                  <span className="text-[11px] font-bold uppercase tracking-wider gp-text-secondary">
                     {faixaEtaria === 'fundamental' ? 'Fundamental' : 'Ensino Médio'}
                   </span>
                 </div>

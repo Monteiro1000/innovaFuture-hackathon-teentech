@@ -7,7 +7,7 @@ import {
   ArrowRight,
   Lock,
 } from 'lucide-react';
-import { Card, Destaque, PadraoBlocos, Badge } from '@/components/brand';
+import { Card, Destaque, PadraoBlocos, Badge, LogoGuardianPrompt } from '@/components/brand';
 import { StudentAccessWizard } from './StudentAccessWizard';
 import { InstitutionalLoginForm } from './InstitutionalLoginForm';
 
@@ -85,11 +85,13 @@ export const ProfileAccessFlow: React.FC<ProfileAccessFlowProps> = ({
       )}
 
       <div className="relative z-10 max-w-5xl w-full mx-auto space-y-8 text-center">
-        {/* Cabeçalho da etapa */}
+        {/* Cabeçalho da etapa com Logo Oficial */}
         <div className="space-y-3">
-          <div className="flex justify-center">
-            <Badge variant="lilas" icon={<ShieldCheck className="w-3.5 h-3.5" />}>
-              Acesso Seguro • Privacy by Design (LGPD)
+          <div className="flex flex-col items-center gap-3">
+            <LogoGuardianPrompt variant="horizontal" tone="escuro" size={38} className="dark:hidden" />
+            <LogoGuardianPrompt variant="horizontal" tone="mono" size={38} className="hidden dark:inline-flex" />
+            <Badge eyebrow variant="lilas">
+              Acesso Seguro • LGPD Art. 14
             </Badge>
           </div>
           <h1 className="gp-h2 sm:text-4xl font-extrabold gp-text-primary">
@@ -126,8 +128,14 @@ export const ProfileAccessFlow: React.FC<ProfileAccessFlowProps> = ({
                     <div className="w-12 h-12 rounded-2xl gp-subtle-surface flex items-center justify-center group-hover:scale-105 gp-transition">
                       {item.icone}
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full gp-subtle-surface text-[10px] font-bold gp-text-secondary">
-                      {item.id === 'aluno' && <Lock className="w-3 h-3 text-emerald-500" />}
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${
+                        item.id === 'aluno'
+                          ? 'text-emerald-700 dark:text-emerald-400'
+                          : 'gp-text-secondary'
+                      }`}
+                    >
+                      {item.id === 'aluno' && <Lock className="w-3.5 h-3.5 shrink-0" />}
                       {item.selo}
                     </span>
                   </div>

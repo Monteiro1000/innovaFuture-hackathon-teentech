@@ -94,7 +94,7 @@ export const BrandGuidePage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Badge variant="roxo">01 • Logotipia Vetorial</Badge>
+            <Badge eyebrow variant="roxo">01 • Logotipia Vetorial</Badge>
             <h2 className="gp-h2 gp-text-primary mt-2">
               <Destaque>Variantes</Destaque> da Logo
             </h2>
@@ -166,7 +166,7 @@ export const BrandGuidePage: React.FC = () => {
       {/* 2. CORES */}
       <section className="space-y-4">
         <div>
-          <Badge variant="ciano" icon={<Palette className="w-3.5 h-3.5" />}>
+          <Badge eyebrow variant="ciano">
             02 • Paleta Oficial
           </Badge>
           <h2 className="gp-h2 gp-text-primary mt-2">
@@ -229,7 +229,7 @@ export const BrandGuidePage: React.FC = () => {
       {/* 3. TIPOGRAFIA E COMPONENTES */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <Card className="space-y-4">
-          <Badge variant="lilas" icon={<Type className="w-3.5 h-3.5" />}>
+          <Badge eyebrow variant="lilas">
             03 • Tipografia Montserrat
           </Badge>
           <p className="text-2xl font-extrabold gp-text-primary">
@@ -252,7 +252,7 @@ export const BrandGuidePage: React.FC = () => {
         </Card>
 
         <Card className="space-y-4">
-          <Badge variant="roxo" icon={<Layers className="w-3.5 h-3.5" />}>
+          <Badge eyebrow variant="roxo">
             04 • Linguagem Gráfica de Blocos
           </Badge>
           <div className="rounded-xl bg-[#3F2757] p-4 flex items-center justify-around">
@@ -285,8 +285,8 @@ export const BrandGuidePage: React.FC = () => {
             </ul>
           </Card>
 
-          <Card className="border-l-4 border-l-amber-500 space-y-2.5">
-            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-extrabold text-sm">
+          <Card className="border-l-2 border-l-rose-500 space-y-2.5">
+            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-extrabold text-sm">
               <XCircle className="w-5 h-5" />
               <span>Uso Incorreto</span>
             </div>

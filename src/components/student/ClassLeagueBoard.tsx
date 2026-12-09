@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trophy, Users, ShieldCheck, Sparkles } from 'lucide-react';
+import { Trophy, Users, ShieldCheck } from 'lucide-react';
 import { Card, Badge } from '@/components/brand';
 import { useApp } from '@/context/AppContext';
 
@@ -78,9 +78,8 @@ export const ClassLeagueBoard: React.FC<ClassLeagueBoardProps> = ({
                     {turma.nomeCurto}
                   </span>
                   {isMinhaTurma && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#3CC7E8]/20 text-[#0E7490] dark:text-[#3CC7E8] text-[10px] font-extrabold shrink-0">
-                      <Sparkles className="w-2.5 h-2.5" />
-                      Sua turma
+                    <span className="text-[11px] font-extrabold text-[#0D7E9A] dark:text-[#3CC7E8] shrink-0">
+                      • Sua turma
                     </span>
                   )}
                 </div>

@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
-  Sparkles,
   ShieldCheck,
   Zap,
 } from 'lucide-react';
@@ -15,7 +14,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Componente <Card /> com bordas sutis de 1px e sombra suave,
- * funcionando perfeitamente no Modo Claro (padrão) e no Modo Escuro.
+ * funcionando no Modo Claro e no Modo Escuro.
  */
 export const Card: React.FC<CardProps> = ({
   variant = 'default',
@@ -27,7 +26,7 @@ export const Card: React.FC<CardProps> = ({
   const variantClasses: Record<NonNullable<CardProps['variant']>, string> = {
     default: 'gp-card-surface',
     claro:
-      'bg-[#F3EDF9] dark:bg-[#342049] text-[#3F2757] dark:text-white border border-[#D9CBE7] dark:border-[#AF81E9]/30',
+      'bg-[#F3EDF9] dark:bg-[#2A193D] text-[#3F2757] dark:text-white border border-[#D9CBE7] dark:border-[#AF81E9]/30',
     destaque:
       'gp-card-surface border-[#3CC7E8]/70 ring-1 ring-[#3CC7E8]/30',
     ciano:
@@ -39,8 +38,8 @@ export const Card: React.FC<CardProps> = ({
   const paddingClasses: Record<NonNullable<CardProps['padding']>, string> = {
     none: 'p-0',
     sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+    md: 'p-5 sm:p-6',
+    lg: 'p-6 sm:p-8',
   };
 
   return (
@@ -54,45 +53,66 @@ export const Card: React.FC<CardProps> = ({
 };
 
 export interface BadgeProps {
-  variant?: 'roxo' | 'ciano' | 'lilas' | 'sucesso' | 'atencao' | 'escuro';
-  icon?: React.ReactNode;
+  variant?: 'roxo' | 'ciano' | 'lilas' | 'sucesso' | 'atencao' | 'escuro' | 'glass';
+  eyebrow?: boolean;
+  accentBar?: boolean;
+  icon?: React.ReactNode | null;
   children: React.ReactNode;
   className?: string;
 }
 
+/**
+ * Rótulo tipográfico limpo (Zero formato de pílula / zero caixa translúcida):
+ * - eyebrow={true}: texto em caixa alta com tracking amplo + traço horizontal discreto
+ * - padrão: hierarquia tipográfica pura na cor semântica da identidade visual
+ * - accentBar={true}: separação sutil por borda lateral fina (`border-l-2 pl-2.5`)
+ */
 export const Badge: React.FC<BadgeProps> = ({
   variant = 'roxo',
-  icon,
+  eyebrow = false,
+  accentBar = false,
+  icon = null,
   children,
   className = '',
 }) => {
-  const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
-    roxo: 'bg-[#9847EE]/12 text-[#7B2CBF] dark:bg-[#9847EE]/25 dark:text-[#D9CBE7] border border-[#9847EE]/25',
-    ciano:
-      'bg-[#3CC7E8]/15 text-[#0E7490] dark:bg-[#3CC7E8]/20 dark:text-[#3CC7E8] border border-[#3CC7E8]/35',
-    lilas:
-      'bg-[#D9CBE7]/65 text-[#3F2757] dark:bg-[#AF81E9]/20 dark:text-[#D9CBE7] border border-[#AF81E9]/30',
-    sucesso:
-      'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-500/30',
-    atencao:
-      'bg-amber-500/15 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-500/30',
-    escuro: 'bg-[#3F2757] text-[#D9CBE7] border border-[#AF81E9]/30',
+  const textClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
+    roxo: 'text-[#8334DA] dark:text-[#AF81E9]',
+    ciano: 'text-[#0D7E9A] dark:text-[#3CC7E8]',
+    lilas: 'text-[#58436E] dark:text-[#D9CBE7]',
+    sucesso: 'text-emerald-700 dark:text-emerald-400',
+    atencao: 'text-rose-600 dark:text-rose-400',
+    escuro: 'text-[#3F2757] dark:text-white',
+    glass: 'text-[#3CC7E8]',
   };
 
-  const defaultIcons: Record<NonNullable<BadgeProps['variant']>, React.ReactNode> = {
-    roxo: <Sparkles className="w-3.5 h-3.5" />,
-    ciano: <Info className="w-3.5 h-3.5" />,
-    lilas: <ShieldCheck className="w-3.5 h-3.5" />,
-    sucesso: <CheckCircle2 className="w-3.5 h-3.5" />,
-    atencao: <AlertTriangle className="w-3.5 h-3.5" />,
-    escuro: <Zap className="w-3.5 h-3.5" />,
+  const barClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
+    roxo: 'border-l-2 border-[#9847EE] pl-2.5',
+    ciano: 'border-l-2 border-[#3CC7E8] pl-2.5',
+    lilas: 'border-l-2 border-[#AF81E9] pl-2.5',
+    sucesso: 'border-l-2 border-emerald-500 pl-2.5',
+    atencao: 'border-l-2 border-rose-500 pl-2.5',
+    escuro: 'border-l-2 border-[#3F2757] dark:border-[#AF81E9] pl-2.5',
+    glass: 'border-l-2 border-[#3CC7E8] pl-2.5',
   };
+
+  if (eyebrow) {
+    return (
+      <span
+        className={`inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] ${textClasses[variant]} ${className}`}
+      >
+        <span className="w-5 h-px bg-current opacity-75 shrink-0" aria-hidden="true" />
+        <span>{children}</span>
+      </span>
+    );
+  }
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-bold leading-5 ${textClasses[variant]} ${
+        accentBar ? barClasses[variant] : ''
+      } ${className}`}
     >
-      {icon !== undefined ? icon : defaultIcons[variant]}
+      {icon}
       <span>{children}</span>
     </span>
   );
@@ -123,7 +143,7 @@ export const BarraProgresso: React.FC<BarraProgressoProps> = ({
 
   let barColorClass = 'bg-[#9847EE]';
   let statusText = 'Progresso';
-  let statusIcon = <Sparkles className="w-4 h-4 text-[#3CC7E8]" />;
+  let statusIcon = <ShieldCheck className="w-4 h-4 text-[#3CC7E8]" />;
 
   if (tipo === 'seguranca') {
     if (percentual >= 85) {
@@ -131,13 +151,13 @@ export const BarraProgresso: React.FC<BarraProgressoProps> = ({
       statusText = 'Prompt Seguro';
       statusIcon = <CheckCircle2 className="w-4 h-4 text-emerald-500" />;
     } else if (percentual >= 50) {
-      barColorClass = 'bg-amber-500';
+      barColorClass = 'bg-[#9847EE]';
       statusText = 'Ajustes Recomendados';
-      statusIcon = <AlertTriangle className="w-4 h-4 text-amber-500" />;
+      statusIcon = <Info className="w-4 h-4 text-[#9847EE] dark:text-[#AF81E9]" />;
     } else {
-      barColorClass = 'bg-amber-500';
+      barColorClass = 'bg-rose-500';
       statusText = 'Atenção Educativa';
-      statusIcon = <AlertTriangle className="w-4 h-4 text-amber-500" />;
+      statusIcon = <AlertTriangle className="w-4 h-4 text-rose-500 dark:text-rose-400" />;
     }
   } else if (tipo === 'xp') {
     barColorClass = 'bg-[#3CC7E8]';
@@ -145,8 +165,7 @@ export const BarraProgresso: React.FC<BarraProgressoProps> = ({
     statusIcon = <Zap className="w-4 h-4 text-[#3CC7E8]" />;
   }
 
-  const labelColor =
-    tone === 'escuro' ? 'text-white' : 'gp-text-primary';
+  const labelColor = tone === 'escuro' ? 'text-white' : 'gp-text-primary';
 
   return (
     <div className={`w-full space-y-1.5 ${className}`}>
@@ -157,7 +176,13 @@ export const BarraProgresso: React.FC<BarraProgressoProps> = ({
             <span>{label || statusText}</span>
           </div>
           {mostrarValor && (
-            <span className="font-bold text-xs px-2.5 py-0.5 rounded-full bg-[#9847EE]/15 text-[#9847EE] dark:text-[#3CC7E8]">
+            <span
+              className={`font-extrabold text-xs tabular-nums ${
+                tone === 'escuro'
+                  ? 'text-[#3CC7E8]'
+                  : 'text-[#8334DA] dark:text-[#3CC7E8]'
+              }`}
+            >
               {valor}/{maximo}
             </span>
           )}
@@ -165,7 +190,7 @@ export const BarraProgresso: React.FC<BarraProgressoProps> = ({
       )}
 
       <div
-        className={`w-full h-2.5 rounded-full overflow-hidden ${
+        className={`w-full h-2 rounded-full overflow-hidden ${
           tone === 'escuro'
             ? 'bg-white/15'
             : 'bg-[#D9CBE7]/60 dark:bg-white/15'

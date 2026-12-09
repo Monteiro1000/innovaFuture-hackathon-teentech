@@ -1,398 +1,95 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ShieldAlert,
-  BrainCircuit,
-  Compass,
-  School,
-  Building2,
-  GraduationCap,
-  Users,
-  ShieldCheck,
-  Scale,
-  Heart,
-  EyeOff,
-  Cpu,
-  CheckCircle2,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import {
-  Destaque,
-  Botao,
-  Card,
-  PadraoBlocos,
-} from '@/components/brand';
-import { ProfileAccessFlow } from '@/components/auth/ProfileAccessFlow';
+import { motion, useReducedMotion } from 'framer-motion';
+import { CheckCircle2, ShieldCheck, X, ArrowRight } from 'lucide-react';
+import { Botao, Card } from '@/components/brand';
+import { HeroSection } from '@/components/landing/HeroSection';
+import { PlatformDynamicsSection } from '@/components/landing/PlatformDynamicsSection';
+import { ProfilesShowcaseSection } from '@/components/landing/ProfilesShowcaseSection';
+import { PricingSection } from '@/components/landing/PricingSection';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
+  const shouldReduceMotion = useReducedMotion();
+
   const [modalDemoB2B, setModalDemoB2B] = useState(false);
+  const [planoSelecionado, setPlanoSelecionado] = useState<string>(
+    'Plano Piloto (R$ 149,00/mês por 3 meses)'
+  );
+  const [alunosModal, setAlunosModal] = useState<number>(150);
   const [demoSolicitada, setDemoSolicitada] = useState(false);
 
+  const abrirModalPlano = (planoLabel?: string, alunos?: number) => {
+    if (planoLabel) setPlanoSelecionado(planoLabel);
+    if (typeof alunos === 'number') setAlunosModal(alunos);
+    setDemoSolicitada(false);
+    setModalDemoB2B(true);
+  };
+
   return (
-    <div className="space-y-20 pb-8">
-      {/* HERO EM ROXO ESCURO (#3F2757) FIEL À TELA 1 */}
-      <section className="bg-[#3F2757] text-white py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/5 border border-[#AF81E9]/40 text-[#D9CBE7] text-[11px] font-bold tracking-wider uppercase">
-              HACKATHON TEENTECH 2026 • PREVENÇÃO À VIOLÊNCIA
-            </div>
+    <div className="space-y-20 sm:space-y-24 pb-12">
+      {/* 1. HERO CINEMATOGRÁFICO COM CIBER-ESCUDO + PREVIEW FLUTUANTE DO AUDITOR */}
+      <HeroSection onAbrirSolicitacao={(plano) => abrirModalPlano(plano)} />
 
-            <h1 className="gp-h1 text-white">
-              <Destaque tone="claro">IA na escola,</Destaque>{' '}
-              <span>com proteção e pensamento crítico.</span>
-            </h1>
+      {/* 2. COMO FUNCIONA A DINÂMICA DA PLATAFORMA (4 ETAPAS + 3 PERFIS CONECTADOS) */}
+      <PlatformDynamicsSection />
 
-            <p className="text-[#D9CBE7] text-sm sm:text-base max-w-lg leading-relaxed">
-              O Guardian Prompt ensina estudantes a conversar com a Inteligência Artificial sem expor dados e sem terceirizar o próprio pensamento.
+      {/* 3. VITRINE VISUAL DE PERFIS / BENEFÍCIOS + ÉTICA & CONFORMIDADE LEGAL */}
+      <ProfilesShowcaseSection />
+
+      {/* 4. SEÇÃO DE PREÇOS B2B OFICIAL + SIMULADOR INTERATIVO DE ALUNOS (50 A 500) */}
+      <PricingSection
+        onSelecionarPlano={(plano, alunos) => abrirModalPlano(plano, alunos)}
+      />
+
+      {/* 5. CTA FINAL DE CONVERSÃO */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="relative overflow-hidden rounded-2xl bg-[#3F2757] border border-[#3CC7E8]/40 px-7 py-8 sm:px-10 sm:py-10 text-white shadow-gp-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-[#9847EE]/35 blur-3xl"
+          />
+
+          <div className="relative z-10 space-y-2 max-w-xl">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#3CC7E8]">
+              Demonstração Interativa Completa
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold leading-tight">
+              Pronto para testar o Guardian Prompt como Aluno, Professor ou Direção?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#D9CBE7]">
+              Experimente agora o filtro local de privacidade em tempo real, a Liga de Turmas e os painéis 100% LGPD.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <Botao
-                variant="primario"
-                size="lg"
-                onClick={() => navigate('/entrar')}
-              >
-                Entrar na demo
-              </Botao>
-              <Botao
-                variant="secundario"
-                size="lg"
-                onClick={() => {
-                  setDemoSolicitada(false);
-                  setModalDemoB2B(true);
-                }}
-              >
-                Solicitar demonstração
-              </Botao>
-            </div>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <PadraoBlocos variant="hero" className="w-72 sm:w-80 h-auto" />
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO INTERATIVA DE ACESSO POR PERFIL (PRÉ-LOGIN) */}
-      <section
-        id="acesso"
-        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <ProfileAccessFlow compact />
-      </section>
-
-      {/* SEÇÃO: O PROBLEMA */}
-      <section id="problema" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9847EE] dark:text-[#AF81E9]">
-            O PROBLEMA
-          </span>
-          <h2 className="gp-h2 gp-text-primary">
-            <Destaque>A IA chegou à sala de aula</Destaque> antes da educação para usá-la.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Card className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#9847EE]/10 flex items-center justify-center text-[#9847EE]">
-              <ShieldAlert className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Dados pessoais expostos
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              Estudantes compartilham nome completo, escola, bairro, rotina de horários e desabafos íntimos com IAs generativas sem perceber os riscos de vazamento.
-            </p>
-          </Card>
-
-          <Card className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#3CC7E8]/15 flex items-center justify-center text-[#0E7490] dark:text-[#3CC7E8]">
-              <BrainCircuit className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Cérebro no piloto automático
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              Quando o aluno pede o trabalho pronto, a IA vira uma muleta cognitiva que substitui a leitura, a escrita autoral e o pensamento crítico.
-            </p>
-          </Card>
-
-          <Card className="space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#AF81E9]/20 flex items-center justify-center text-[#7B2CBF] dark:text-[#D9CBE7]">
-              <Compass className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Escola sem mapa pedagógico
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              Educadores precisam de uma ferramenta formativa com métricas agregadas e anônimas para orientar a turma sem vigiar conversas individuais.
-            </p>
-          </Card>
-        </div>
-      </section>
-
-      {/* SEÇÃO: COMO FUNCIONA */}
-      <section id="como-funciona" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9847EE] dark:text-[#AF81E9]">
-            COMO FUNCIONA
-          </span>
-          <h2 className="gp-h2 gp-text-primary">
-            <Destaque>Três passos</Destaque> para transformar risco em aprendizagem.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <Card className="space-y-3">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#9847EE] text-white font-extrabold text-xs">
-              01
-            </span>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Auditor de Prompts Local
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              Antes de qualquer resposta, um filtro algorítmico local analisa o prompt, calcula o Placar de Segurança (0 a 100) e sugere reformulações seguras.
-            </p>
-          </Card>
-
-          <Card className="space-y-3">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#3CC7E8] text-[#3F2757] font-extrabold text-xs">
-              02
-            </span>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Trilhas e Simulador por Idade
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              Missões gamificadas para Ensino Fundamental e Médio sobre vazamento de dados, deepfakes, verificação de fontes e cidadania digital.
-            </p>
-          </Card>
-
-          <Card className="space-y-3">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#3F2757] text-white font-extrabold text-xs">
-              03
-            </span>
-            <h3 className="text-base font-extrabold gp-text-primary">
-              Painel do Professor Anônimo
-            </h3>
-            <p className="text-xs sm:text-sm gp-text-secondary leading-relaxed">
-              O educador cria turmas, atribui atividades e acompanha métricas 100% agregadas e anônimas em conformidade com a LGPD.
-            </p>
-          </Card>
-        </div>
-      </section>
-
-      {/* SEÇÃO: PARA QUEM (FIEL À TELA 2) */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9847EE] dark:text-[#AF81E9]">
-            PARA QUEM
-          </span>
-          <h2 className="gp-h2 gp-text-primary">
-            <Destaque>Feito para</Destaque> toda a comunidade escolar.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Card className="flex flex-col items-center justify-center text-center py-7 space-y-2.5">
-            <School className="w-7 h-7 text-[#9847EE]" strokeWidth={1.75} />
-            <h3 className="text-sm font-extrabold gp-text-primary">Escolas</h3>
-          </Card>
-
-          <Card className="flex flex-col items-center justify-center text-center py-7 space-y-2.5">
-            <Building2 className="w-7 h-7 text-[#9847EE]" strokeWidth={1.75} />
-            <h3 className="text-sm font-extrabold gp-text-primary">Redes de ensino</h3>
-          </Card>
-
-          <Card className="flex flex-col items-center justify-center text-center py-7 space-y-2.5">
-            <GraduationCap className="w-7 h-7 text-[#9847EE]" strokeWidth={1.75} />
-            <h3 className="text-sm font-extrabold gp-text-primary">Educadores</h3>
-          </Card>
-
-          <Card className="flex flex-col items-center justify-center text-center py-7 space-y-2.5">
-            <Users className="w-7 h-7 text-[#9847EE]" strokeWidth={1.75} />
-            <h3 className="text-sm font-extrabold gp-text-primary">Famílias</h3>
-          </Card>
-        </div>
-      </section>
-
-      {/* SEÇÃO: ÉTICA E CONFORMIDADE (FIEL À TELA 2) */}
-      <section id="etica" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9847EE] dark:text-[#AF81E9]">
-            ÉTICA E CONFORMIDADE
-          </span>
-          <h2 className="gp-h2 gp-text-primary">
-            <Destaque>Proteção</Destaque> desde a primeira linha de código.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <Card padding="sm" className="space-y-2.5">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="text-xs sm:text-sm font-extrabold gp-text-primary">LGPD</h3>
-            <p className="text-xs gp-text-secondary leading-relaxed">
-              Lei 13.709/2018: minimização de dados e métricas sempre agregadas.
-            </p>
-          </Card>
-
-          <Card padding="sm" className="space-y-2.5">
-            <Scale className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="text-xs sm:text-sm font-extrabold gp-text-primary">Marco Civil</h3>
-            <p className="text-xs gp-text-secondary leading-relaxed">
-              Lei 12.965/2014: privacidade e uso responsável da internet.
-            </p>
-          </Card>
-
-          <Card padding="sm" className="space-y-2.5">
-            <Heart className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="text-xs sm:text-sm font-extrabold gp-text-primary">ECA</h3>
-            <p className="text-xs gp-text-secondary leading-relaxed">
-              Proteção integral de crianças e adolescentes também no digital.
-            </p>
-          </Card>
-
-          <Card padding="sm" className="space-y-2.5">
-            <EyeOff className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="text-xs sm:text-sm font-extrabold gp-text-primary">Sem dados reais</h3>
-            <p className="text-xs gp-text-secondary leading-relaxed">
-              O protótipo usa apenas perfis fictícios, como &ldquo;Aluno 01&rdquo;.
-            </p>
-          </Card>
-
-          <Card padding="sm" className="space-y-2.5">
-            <Cpu className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-            <h3 className="text-xs sm:text-sm font-extrabold gp-text-primary">Processamento local</h3>
-            <p className="text-xs gp-text-secondary leading-relaxed">
-              O Auditor roda no navegador, sem enviar texto a IAs externas.
-            </p>
-          </Card>
-        </div>
-      </section>
-
-      {/* SEÇÃO: PLANOS B2B (FIEL ÀS TELAS 3 & 4) */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9847EE] dark:text-[#AF81E9]">
-            PLANOS B2B
-          </span>
-          <h2 className="gp-h2 gp-text-primary">
-            <Destaque>Planos</Destaque> para cada realidade escolar.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Escola */}
-          <Card className="space-y-4">
-            <div>
-              <h3 className="text-sm font-extrabold gp-text-primary">Escola</h3>
-              <p className="text-2xl sm:text-3xl font-extrabold gp-text-primary mt-1">
-                R$ 9
-              </p>
-              <span className="text-xs gp-text-secondary">por aluno/mês</span>
-            </div>
-            <ul className="space-y-2 text-xs sm:text-sm gp-text-secondary pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Laboratório + Auditor</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Trilhas por idade</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Painel do Professor</span>
-              </li>
-            </ul>
-          </Card>
-
-          {/* Rede (Destaque com borda ciano refinada) */}
-          <Card
-            variant="destaque"
-            className="space-y-4 border-[#1AA3C4] dark:border-[#3CC7E8]"
-          >
-            <div>
-              <h3 className="text-sm font-extrabold gp-text-primary">Rede</h3>
-              <p className="text-2xl sm:text-3xl font-extrabold gp-text-primary mt-1">
-                R$ 7
-              </p>
-              <span className="text-xs gp-text-secondary">por aluno/mês</span>
-            </div>
-            <ul className="space-y-2 text-xs sm:text-sm gp-text-secondary pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Tudo do plano Escola</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Painel do Gestor</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Formação docente</span>
-              </li>
-            </ul>
-          </Card>
-
-          {/* Pública */}
-          <Card className="space-y-4">
-            <div>
-              <h3 className="text-sm font-extrabold gp-text-primary">Pública</h3>
-              <p className="text-2xl sm:text-3xl font-extrabold gp-text-primary mt-1">
-                Sob consulta
-              </p>
-              <span className="text-xs gp-text-secondary">convênios</span>
-            </div>
-            <ul className="space-y-2 text-xs sm:text-sm gp-text-secondary pt-2">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Condições para redes públicas</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Implantação assistida</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>Relatórios para secretarias</span>
-              </li>
-            </ul>
-          </Card>
-        </div>
-
-        <p className="text-[11px] gp-text-secondary">
-          * Valores fictícios, apenas como exemplo.
-        </p>
-
-        {/* Banner Roxo CTA Final (Fiel às Telas 3 & 4) */}
-        <div className="pt-8">
-          <div className="rounded-2xl bg-[#9847EE] px-7 py-6 sm:px-10 sm:py-7 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-            <h3 className="text-base sm:text-xl font-extrabold">
-              Pronto para ver o Guardian Prompt em ação?
-            </h3>
+          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <Botao
               variant="secundario"
-              size="md"
+              size="lg"
+              iconRight={<ArrowRight className="w-4 h-4" />}
               onClick={() => navigate('/entrar')}
             >
-              Entrar na demo
+              Acessar Plataforma
             </Botao>
           </div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* Modal de Solicitação de Demonstração */}
+      {/* Modal de Solicitação Comercial / Piloto B2B */}
       {modalDemoB2B && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3F2757]/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#140B21]/75 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-demo-titulo"
         >
-          <Card className="max-w-md w-full space-y-4 relative">
+          <Card className="max-w-md w-full space-y-4 relative gp-step-enter">
             <button
               type="button"
               onClick={() => setModalDemoB2B(false)}
@@ -402,20 +99,25 @@ export const LandingPage: React.FC = () => {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-2 text-xs font-bold text-[#9847EE]">
-              <Sparkles className="w-4 h-4" />
-              <span>Simulação B2B • Sem coleta de dados reais</span>
+            <div className="flex items-center gap-2 text-xs font-bold text-[#8334DA] dark:text-[#3CC7E8]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Atendimento Escolar • Sem coleta de dados reais</span>
             </div>
 
-            <h3 id="modal-demo-titulo" className="text-lg font-extrabold gp-text-primary">
-              Solicitar demonstração para sua escola
-            </h3>
+            <div className="space-y-1">
+              <h3 id="modal-demo-titulo" className="text-lg font-extrabold gp-text-primary">
+                Solicitar proposta para sua escola
+              </h3>
+              <p className="text-xs font-semibold text-[#9847EE] dark:text-[#3CC7E8]">
+                {planoSelecionado}
+              </p>
+            </div>
 
             {demoSolicitada ? (
               <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 space-y-3 text-center">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400 mx-auto" />
                 <p className="text-xs sm:text-sm gp-text-primary font-semibold">
-                  Solicitação simulada registrada! Nenhum dado real foi coletado (LGPD).
+                  Solicitação registrada na demonstração! Enquanto isso, explore todos os perfis na plataforma ao vivo.
                 </p>
                 <Botao
                   variant="primario"
@@ -425,7 +127,7 @@ export const LandingPage: React.FC = () => {
                     navigate('/entrar');
                   }}
                 >
-                  Ir para a Demo Interativa
+                  Acessar Plataforma Agora
                 </Botao>
               </div>
             ) : (
@@ -438,11 +140,25 @@ export const LandingPage: React.FC = () => {
               >
                 <div>
                   <label className="block text-xs font-bold gp-text-secondary mb-1">
-                    Nome da Escola (Fictício)
+                    Nome da Escola ou Rede
                   </label>
                   <input
                     type="text"
                     defaultValue="Colégio Inovação Segura"
+                    className="w-full px-3.5 py-2 rounded-xl gp-subtle-surface border border-[#AF81E9]/30 gp-text-primary text-sm focus:outline-none focus:border-[#9847EE]"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold gp-text-secondary mb-1">
+                    Estimativa de estudantes
+                  </label>
+                  <input
+                    type="number"
+                    min={50}
+                    max={5000}
+                    value={alunosModal}
+                    onChange={(e) => setAlunosModal(Number(e.target.value) || 150)}
                     className="w-full px-3.5 py-2 rounded-xl gp-subtle-surface border border-[#AF81E9]/30 gp-text-primary text-sm focus:outline-none focus:border-[#9847EE]"
                     required
                   />
@@ -457,7 +173,7 @@ export const LandingPage: React.FC = () => {
                     Cancelar
                   </Botao>
                   <Botao type="submit" variant="primario" size="sm">
-                    Enviar simulação
+                    Enviar solicitação
                   </Botao>
                 </div>
               </form>

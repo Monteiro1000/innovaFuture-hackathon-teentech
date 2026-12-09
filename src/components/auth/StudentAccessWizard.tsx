@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import {
   ShieldCheck,
   AlertTriangle,
-  Sparkles,
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
@@ -127,7 +126,7 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
                     : 'gp-subtle-surface gp-text-secondary'
                 }`}
               >
-                <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-[11px] font-extrabold">
+                <span className="w-5 h-5 rounded-md bg-white/20 flex items-center justify-center text-[11px] font-extrabold">
                   {concluida ? '✓' : item.numero}
                 </span>
                 <span className="hidden sm:inline">{item.titulo}</span>
@@ -145,10 +144,9 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
               <h2 className="text-lg sm:text-xl font-extrabold gp-text-primary">
                 1. Escolha seu Nick (Apelido)
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#3CC7E8]/15 text-[#0E7490] dark:text-[#3CC7E8] border border-[#3CC7E8]/35 text-[11px] font-bold">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <Badge variant="ciano" icon={<ShieldCheck className="w-3.5 h-3.5 shrink-0" />}>
                 Privacidade ativa: não use seu nome real.
-              </span>
+              </Badge>
             </div>
             <p className="text-xs sm:text-sm gp-text-secondary">
               Não pedimos nome completo, e-mail, data de nascimento ou telefone. Crie um codinome divertido para jogar!
@@ -182,7 +180,7 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
                     ? 'border-[#D9CBE7] dark:border-[#AF81E9]/35 focus:border-[#9847EE]'
                     : validacaoNick.valido
                     ? 'border-emerald-500 focus:border-emerald-500'
-                    : 'border-amber-500 focus:border-amber-500'
+                    : 'border-rose-500 focus:border-rose-500'
                 }`}
               />
               <Botao
@@ -196,19 +194,19 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
               </Botao>
             </div>
 
-            {/* Feedback Educativo em Tempo Real */}
+            {/* Feedback Educativo em Tempo Real (Superfície limpa sem marrom) */}
             {nick.trim().length > 0 && !validacaoNick.valido && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-amber-500/12 border border-amber-500/40 space-y-3"
+                className="px-4 py-3 rounded-xl bg-[#F7F2FC] dark:bg-[#1E1230]/95 border border-[#AF81E9]/35 border-l-2 border-l-rose-500 dark:border-l-rose-400 space-y-2.5"
               >
                 <div className="flex items-start gap-2.5">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <p className="text-xs sm:text-sm font-semibold gp-text-primary leading-relaxed">
                     {validacaoNick.mensagem}
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider gp-text-secondary">
                     Sugestões seguras:
                   </span>
@@ -235,11 +233,10 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
               </div>
             )}
 
-            {/* Pílulas rápidas para facilitar testes ao vivo */}
+            {/* Botões rápidos para facilitar testes ao vivo */}
             {nick.trim().length === 0 && (
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="text-[11px] font-bold gp-text-secondary flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#9847EE]" />
+                <span className="text-[11px] font-bold uppercase tracking-wider gp-text-secondary">
                   Ideias rápidas:
                 </span>
                 {['CyberFalcao99', 'GuardiaoPixel', 'LinceCiano07', 'NovaEscudo42'].map(
@@ -248,7 +245,7 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
                       key={sug}
                       type="button"
                       onClick={() => setNick(sug)}
-                      className="px-2.5 py-1 rounded-full gp-subtle-surface hover:bg-[#9847EE] hover:text-white text-xs font-bold gp-text-primary gp-transition"
+                      className="px-2.5 py-1 rounded-lg gp-subtle-surface hover:bg-[#9847EE] hover:text-white text-xs font-bold gp-text-primary gp-transition"
                     >
                       {sug}
                     </button>
@@ -301,7 +298,7 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
                   }`}
                 >
                   {selecionado && (
-                    <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#3CC7E8] text-[#3F2757] flex items-center justify-center">
+                    <span className="absolute top-2 right-2 w-5 h-5 rounded-md bg-[#3CC7E8] text-[#3F2757] flex items-center justify-center">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                     </span>
                   )}
@@ -451,8 +448,8 @@ export const StudentAccessWizard: React.FC<StudentAccessWizardProps> = ({
               <div>
                 <div className="text-sm font-extrabold flex items-center gap-2">
                   <span>{nick.trim()}</span>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#3CC7E8]/20 text-[#3CC7E8] font-bold">
-                    {turmaSelecionada.nomeCurto}
+                  <span className="text-xs text-[#3CC7E8] font-bold">
+                    • {turmaSelecionada.nomeCurto}
                   </span>
                 </div>
                 <span className="text-xs text-[#D9CBE7]">

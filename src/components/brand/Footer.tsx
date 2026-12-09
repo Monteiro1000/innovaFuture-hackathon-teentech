@@ -5,7 +5,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#3F2757] text-[#D9CBE7] border-t border-white/10 mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <LogoGuardianPrompt variant="horizontal" tone="claro" size={32} />
+        <LogoGuardianPrompt variant="horizontal" tone="mono" size={34} />
 
         <div className="text-center sm:text-right space-y-1 text-xs">
           <p className="font-semibold text-white">

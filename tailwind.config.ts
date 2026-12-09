@@ -12,6 +12,7 @@ export default {
       colors: {
         gp: {
           'roxo-escuro': 'var(--gp-roxo-escuro)',
+          'roxo-profundo': 'var(--gp-roxo-profundo)',
           roxo: 'var(--gp-roxo)',
           lilas: 'var(--gp-lilas)',
           'lilas-claro': 'var(--gp-lilas-claro)',
@@ -30,11 +31,11 @@ export default {
         'gp-xl': '24px',
       },
       boxShadow: {
-        'gp-sm': '0 4px 14px rgba(63, 39, 87, 0.18)',
-        'gp-md': '0 8px 24px rgba(63, 39, 87, 0.25)',
-        'gp-lg': '0 16px 40px rgba(63, 39, 87, 0.38)',
-        'gp-glow': '0 0 24px rgba(60, 199, 232, 0.35)',
-        'gp-roxo-glow': '0 8px 28px rgba(152, 71, 238, 0.4)',
+        'gp-sm': '0 4px 14px rgba(63, 39, 87, 0.16)',
+        'gp-md': '0 10px 28px rgba(63, 39, 87, 0.24)',
+        'gp-lg': '0 18px 44px rgba(20, 11, 33, 0.42)',
+        'gp-glow': '0 0 28px rgba(60, 199, 232, 0.36)',
+        'gp-roxo-glow': '0 10px 32px rgba(152, 71, 238, 0.42)',
       },
     },
   },

@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   Send,
-  Sparkles,
   Lightbulb,
   ShieldCheck,
   ShieldAlert,
@@ -10,7 +9,7 @@ import {
   Award,
   ChevronRight,
   CheckCircle2,
-  Wand2,
+  Zap,
   Cpu,
 } from 'lucide-react';
 import {
@@ -156,12 +155,15 @@ export const PromptLab: React.FC<PromptLabProps> = ({
       {/* COLUNA ESQUERDA (8 colunas) */}
       <div className="lg:col-span-8 space-y-6">
         <Card className="space-y-5">
-          {/* Topo: Pílula de XP para a turma + Seletor de Temas */}
+          {/* Topo: Indicação de XP limpa + Seletor de Temas */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D9CBE7]/70 dark:bg-[#9847EE]/25 text-[#3F2757] dark:text-[#D9CBE7] text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#9847EE] dark:text-[#3CC7E8]" />
-              <span>+25 XP para a Turma {turmaDoAluno.nomeCurto} por prompt protegido</span>
-            </span>
+            <Badge
+              variant="roxo"
+              accentBar
+              icon={<Zap className="w-3.5 h-3.5 text-[#9847EE] dark:text-[#3CC7E8] shrink-0" />}
+            >
+              +25 XP para a Turma {turmaDoAluno.nomeCurto} por prompt protegido
+            </Badge>
 
             <div className="flex items-center gap-1.5">
               {ATIVIDADES_LABORATORIO.map((ativ) => (
@@ -190,16 +192,16 @@ export const PromptLab: React.FC<PromptLabProps> = ({
             </div>
           </div>
 
-          {/* Box Dica do Dia com barra lateral ciano */}
-          <div className="p-4 rounded-xl bg-[#F3EDF9] dark:bg-[#342049] border-l-4 border-l-[#3CC7E8] space-y-1">
+          {/* Box Dica do Dia com barra lateral ciano e padding compacto */}
+          <div className="px-4 py-3 rounded-xl bg-[#F3EDF9] dark:bg-[#2A193D] border border-[#AF81E9]/25 border-l-2 border-l-[#3CC7E8] space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5 text-xs font-extrabold gp-text-primary">
-                <Lightbulb className="w-4 h-4 text-[#1AA3C4] dark:text-[#3CC7E8]" />
-                <span>Auditor Local Privacy by Design ativo</span>
+                <Lightbulb className="w-4 h-4 text-[#0D7E9A] dark:text-[#3CC7E8]" />
+                <span>Auditor Local Ativo</span>
               </div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0D7E9A] dark:text-[#3CC7E8]">
                 <Cpu className="w-3.5 h-3.5" />
-                100% no seu navegador
+                Privacy by Design • 100% no navegador
               </span>
             </div>
             <p className="text-xs sm:text-sm gp-text-secondary">
@@ -221,7 +223,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                   <span
                     className={`text-[11px] font-bold inline-flex items-center gap-1 ${
                       filtroEmTempoReal.possuiDadosSensiveis
-                        ? 'text-amber-700 dark:text-amber-300'
+                        ? 'text-rose-600 dark:text-rose-300'
                         : 'text-emerald-600 dark:text-emerald-400'
                     }`}
                   >
@@ -253,40 +255,42 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                   }
                 }}
                 placeholder="Ex.: Crie um roteiro com tópicos para eu pesquisar sobre o Ciclo da Água..."
-                className={`w-full p-4 rounded-xl bg-white dark:bg-[#221432] border focus:outline-none gp-text-primary text-sm placeholder:gp-text-secondary/60 leading-relaxed gp-transition ${
+                className={`w-full p-4 rounded-xl bg-white dark:bg-[#1A0F2A] border focus:outline-none gp-text-primary text-sm placeholder:gp-text-secondary/60 leading-relaxed gp-transition ${
                   filtroEmTempoReal.possuiDadosSensiveis
-                    ? 'border-amber-500/80 focus:border-amber-500'
+                    ? 'border-rose-500/75 focus:border-rose-500'
                     : 'border-[#D9CBE7] dark:border-[#AF81E9]/35 focus:border-[#9847EE]'
                 }`}
               />
             </div>
 
-            {/* CARD DE FEEDBACK DE SEGURANÇA EM TEMPO REAL (Interceptação Local) */}
+            {/* CARD DE FEEDBACK DE SEGURANÇA EM TEMPO REAL (Superfície roxa/neutra limpa + destaque rose/ciano, ZERO marrom) */}
             {filtroEmTempoReal.possuiDadosSensiveis && (
               <div
                 role="status"
                 aria-live="polite"
-                className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 space-y-3.5 gp-step-enter"
+                className="px-4 py-3.5 rounded-2xl bg-[#F7F2FC] dark:bg-[#1E1230]/95 border border-[#AF81E9]/35 border-l-2 border-l-rose-500 dark:border-l-rose-400 space-y-3 gp-step-enter"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold gp-text-primary">
-                    <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                    <span>Feedback de Segurança em Tempo Real (Filtro Local)</span>
+                    <ShieldAlert className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
+                    <span>Feedback de Segurança em Tempo Real</span>
                   </div>
-                  <Badge variant="atencao">Bloqueado antes da nuvem</Badge>
+                  <Badge variant="atencao" icon={null}>
+                    Bloqueado antes da nuvem
+                  </Badge>
                 </div>
 
-                {/* Itens interceptados */}
-                <div className="flex flex-wrap gap-2">
+                {/* Itens interceptados com chips limpos */}
+                <div className="flex flex-wrap gap-1.5">
                   {filtroEmTempoReal.itensInterceptados.map((item) => (
                     <span
                       key={item.id}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#2B1B3D] border border-amber-500/40 text-xs font-bold gp-text-primary"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#2A193D] border border-rose-500/35 text-xs font-bold gp-text-primary"
                     >
-                      <span className="text-amber-700 dark:text-amber-300">
+                      <span className="text-rose-600 dark:text-rose-300">
                         {item.rotulo}:
                       </span>
-                      <span className="line-through opacity-75">
+                      <span className="line-through opacity-70">
                         {item.trechoOriginal}
                       </span>
                       <span className="text-[#9847EE] dark:text-[#3CC7E8]">
@@ -296,10 +300,10 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                   ))}
                 </div>
 
-                {/* Prompt Purificado */}
-                <div className="p-3.5 rounded-xl bg-white dark:bg-[#221432] border border-[#3CC7E8]/45 space-y-1.5">
+                {/* Prompt Purificado com destaque ciano limpo */}
+                <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#140B21]/90 border border-[#3CC7E8]/45 border-l-2 border-l-[#3CC7E8] space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1AA3C4] dark:text-[#3CC7E8]">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0D7E9A] dark:text-[#3CC7E8]">
                       Prompt Purificado (Pronto para envio seguro)
                     </span>
                     <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
@@ -311,12 +315,12 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                   <Botao
                     type="button"
                     variant="primario"
                     size="sm"
-                    iconLeft={<Wand2 className="w-4 h-4" />}
+                    iconLeft={<ShieldCheck className="w-4 h-4" />}
                     onClick={enviarPromptPurificado}
                   >
                     Purificar e enviar (+25 XP para {turmaDoAluno.nomeCurto})
@@ -328,17 +332,17 @@ export const PromptLab: React.FC<PromptLabProps> = ({
               </div>
             )}
 
-            {/* Confirmação após purificação */}
+            {/* Confirmação após purificação (Superfície limpa + borda ciano/esmeralda) */}
             {ultimoPromptPurificadoEnviado && (
-              <div className="p-4 rounded-2xl bg-emerald-500/12 border border-emerald-500/40 space-y-2 gp-step-enter">
+              <div className="px-4 py-3 rounded-2xl bg-[#F3EDF9] dark:bg-[#1E1230]/95 border border-[#3CC7E8]/40 border-l-2 border-l-emerald-500 dark:border-l-[#3CC7E8] space-y-1.5 gp-step-enter">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-800 dark:text-emerald-300">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-[#3CC7E8]">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>
                       Prompt purificado com sucesso! +{ultimoPromptPurificadoEnviado.xpGanho} XP creditados para a Turma {turmaDoAluno.nomeCurto}
                     </span>
                   </div>
-                  <Badge variant="sucesso">100% LGPD</Badge>
+                  <Badge variant="sucesso" icon={null}>100% LGPD</Badge>
                 </div>
                 <p className="text-xs gp-text-secondary">
                   Itens removidos localmente: {ultimoPromptPurificadoEnviado.itensRemovidos.join(' • ')}
@@ -416,13 +420,13 @@ export const PromptLab: React.FC<PromptLabProps> = ({
               />
 
               {ultimaAuditoria.descontos.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {ultimaAuditoria.descontos.map((d) => (
-                    <span
-                      key={d.id}
-                      className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/25"
-                    >
-                      -{d.pontos} pts: {d.motivo}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                  {ultimaAuditoria.descontos.map((d, idx) => (
+                    <span key={d.id} className="inline-flex items-center gap-1.5">
+                      {idx > 0 && <span className="opacity-40">•</span>}
+                      <span>
+                        -{d.pontos} pts: {d.motivo}
+                      </span>
                     </span>
                   ))}
                 </div>
@@ -531,7 +535,7 @@ export const PromptLab: React.FC<PromptLabProps> = ({
                 ) : b.desbloqueada ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 ) : (
-                  <Lock className="w-4 h-4 text-amber-500 shrink-0" />
+                  <Lock className="w-4 h-4 text-[#AF81E9] shrink-0" />
                 )}
                 <span>{b.titulo}</span>
               </li>

@@ -307,11 +307,13 @@ export const RiskSimulator: React.FC<RiskSimulatorProps> = ({
       {/* Card Principal do Desafio */}
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="ciano">{questaoAtual.tituloCategoria}</Badge>
-            <Badge variant="roxo">
-              {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <Badge variant="ciano" accentBar>
+              {questaoAtual.tituloCategoria}
             </Badge>
+            <span className="gp-text-secondary">
+              • {faixaEtaria === 'fundamental' ? 'Ensino Fundamental' : 'Ensino Médio'}
+            </span>
           </div>
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
             <Award className="w-4 h-4" />
@@ -342,8 +344,8 @@ export const RiskSimulator: React.FC<RiskSimulatorProps> = ({
 
             if (selecionada) {
               estiloBotao = opcao.correta
-                ? 'bg-emerald-500/12 border border-emerald-500 gp-text-primary'
-                : 'bg-amber-500/12 border border-amber-500 gp-text-primary';
+                ? 'bg-emerald-500/10 border border-emerald-500 gp-text-primary'
+                : 'bg-[#F7F2FC] dark:bg-[#1E1230] border border-rose-500/70 gp-text-primary';
             }
 
             return (
@@ -369,24 +371,24 @@ export const RiskSimulator: React.FC<RiskSimulatorProps> = ({
           <div
             role="status"
             aria-live="polite"
-            className={`p-4 rounded-xl border space-y-2.5 ${
+            className={`px-4 py-3.5 rounded-xl border space-y-2.5 ${
               opcaoSelecionada.correta
-                ? 'bg-emerald-500/10 border-emerald-500/40'
-                : 'bg-amber-500/10 border-amber-500/40'
+                ? 'bg-[#F3EDF9] dark:bg-[#1E1230] border-[#3CC7E8]/40 border-l-2 border-l-emerald-500'
+                : 'bg-[#F7F2FC] dark:bg-[#1E1230] border-[#AF81E9]/35 border-l-2 border-l-rose-500'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-bold text-sm gp-text-primary">
                 {opcaoSelecionada.correta ? (
                   <>
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span>
                       Resposta Certa! Badge &ldquo;{questaoAtual.nomeBadge}&rdquo; conquistada!
                     </span>
                   </>
                 ) : (
                   <>
-                    <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                    <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
                     <span>Quase lá! Veja por que essa opção traz riscos:</span>
                   </>
                 )}
